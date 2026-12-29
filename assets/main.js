@@ -1,0 +1,8 @@
+document.querySelectorAll(".filters").forEach(group => group.hidden = false);
+const filters = [...document.querySelectorAll('[data-filter]')];
+const cards = [...document.querySelectorAll('[data-category]')];
+filters.forEach(btn => btn.addEventListener('click', () => {
+  const choice = btn.dataset.filter;
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  cards.forEach(card => { card.hidden = choice !== 'all' && !card.dataset.category.split(' ').includes(choice); });
+}));
