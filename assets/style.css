@@ -195,3 +195,24 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
 .wall a{grid-template-rows:100%}
 @media(max-width:850px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.nav .draft-note{display:none}}
+
+/* Fall exhibition. Match each frame to its original format. */
+.wall:has(.gateway),.wall:has(.pride),.wall:has(.paws),.wall:has(.tea),.wall:has(.gems-print),.wall:has(.staff:only-child){
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px
+}
+.wall:has(.gateway:only-child),.wall:has(.pride):not(:has(.gateway)){grid-template-columns:1fr}
+.wall:has(.gateway) a,.wall:has(.pride) a,.wall:has(.paws) a,.wall .staff a{display:block;aspect-ratio:auto}
+.wall:has(.gateway) img,.wall:has(.pride) img,.wall:has(.paws) img,.wall .staff img{height:auto}
+#posters .wall{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+#posters .plate{grid-column:span 3}
+#posters .gateway{grid-column:span 4}
+#posters .meetup{grid-column:span 2;max-width:none;margin:0}
+#posters .womxn,#posters .paws{width:78%;justify-self:center}
+#prints .wall:has(.staff:only-child){display:block;max-width:360px;margin-inline:auto}
+#prints .wall:has(.tea),#prints .wall:has(.gems-print){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){
+ #posters .wall,#prints .wall:has(.paws){display:flex;flex-direction:column}
+ #posters .plate,#posters .womxn,#posters .paws{width:100%}
+ #prints .wall:has(.tea),#prints .wall:has(.gems-print){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.case-body .display-note{max-width:58ch;margin:0 0 44px auto}

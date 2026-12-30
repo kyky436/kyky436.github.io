@@ -1,5 +1,67 @@
 [
   {
+    "title": "Introducing the center",
+    "note": "The center’s full name takes up two lines on the Student Center screen. I kept the welcome small and placed the anteater and raccoon in opposite corners. Between them, the bottom line gives three ways to find the center — a room number, a website and an Instagram handle.",
+    "items": [
+      {
+        "key": "gateway",
+        "ext": ".png",
+        "title": "Student Center marquee",
+        "status": "Fall 2026 · Digital signage",
+        "alt": "An anteater and a winking raccoon frame the Disability Cultural Center name, a QR code and directions to 106 Gateway at UC Irvine."
+      }
+    ]
+  },
+  {
+    "title": "October pop-ups",
+    "items": [
+      {
+        "key": "pride",
+        "ext": ".jpg",
+        "title": "LGBT Resource Center × DCC",
+        "status": "October 15, 2026",
+        "alt": "Rainbow swirls, torn paper and two pride buttons surround an invitation to meet DCC staff and make buttons at the LGBT Resource Center."
+      },
+      {
+        "key": "wellness",
+        "ext": ".jpg",
+        "title": "Wellness Center × DCC",
+        "status": "October 21, 2026",
+        "alt": "A lavender and peach profile faces a list of sensory-friendly activities at the Student Center, with the time and room in orange."
+      }
+    ]
+  },
+  {
+    "title": "November events",
+    "items": [
+      {
+        "key": "womxn",
+        "ext": ".png",
+        "title": "Womxn’s Center × DCC",
+        "status": "November 4, 2026",
+        "alt": "A wheelchair user holds a Disability Pride flag and an orange sign inviting students to explore women’s roles in the disability rights movement."
+      },
+      {
+        "key": "paws",
+        "ext": ".png",
+        "title": "Paws, Rights & Trivia!",
+        "status": "November 18, 2026 · SOAR",
+        "alt": "Three dog photographs, including a medical alert dog on a bridge, invite students to explore disability rights and access needs at Upper Gateway Plaza."
+      }
+    ]
+  },
+  {
+    "title": "Meeting the team",
+    "items": [
+      {
+        "key": "staff",
+        "title": "Meet the DCC team",
+        "alt": "Torn paper and tape hold the fall staff carousel title against diagonal disability pride stripes.",
+        "status": "Fall 2026"
+      }
+    ]
+  },
+  {
     "title": "Nuggets of Advice",
     "items": [
       {
@@ -29,7 +91,7 @@
     ]
   },
   {
-    "title": "Campus invitations",
+    "title": "Campus invitations · Drafts",
     "items": [
       {
         "key": "tea",
@@ -48,12 +110,6 @@
         "title": "Transfer Student Center",
         "alt": "Transit lines and station dots converge below the title of a February pop-up.",
         "status": "Working Draft"
-      },
-      {
-        "key": "staff",
-        "title": "Meet the DCC team",
-        "alt": "Torn paper and tape hold the fall staff carousel title against diagonal disability pride stripes.",
-        "status": "Fall 2026"
       }
     ]
   },
@@ -82,35 +138,6 @@
         "key": "map-social",
         "title": "Map / Instagram",
         "alt": "A 3:4 version of the blue guide pairs each center’s map with its address.",
-        "status": "Working Draft"
-      }
-    ]
-  },
-  {
-    "title": "DCC on campus",
-    "items": [
-      {
-        "key": "marquee",
-        "title": "Student Center / portrait",
-        "alt": "A trail of blue and gold dots winds from the center name to two illustrated mascots.",
-        "status": "Working Draft"
-      },
-      {
-        "key": "sign",
-        "title": "Student Center / landscape",
-        "alt": "A wide cream sign centers the Disability Cultural Center name above its community keywords.",
-        "status": "Working Draft"
-      },
-      {
-        "key": "wellness",
-        "title": "Wellness Center pop-up",
-        "alt": "A layered profile in pink and violet faces a list of activities for the October pop-up.",
-        "status": "Fall 2026"
-      },
-      {
-        "key": "map-print",
-        "title": "Map / US Letter",
-        "alt": "The two blue campus maps are arranged vertically for a letter-size handout.",
         "status": "Working Draft"
       }
     ]
@@ -158,6 +185,12 @@
         "title": "Transfer / Instagram",
         "alt": "The transit map shifts around the February event details in a 4:5 layout.",
         "status": "Working Draft"
+      },
+      {
+        "key": "map-print",
+        "title": "Map / US Letter",
+        "alt": "The two blue campus maps are arranged vertically for a letter-size handout.",
+        "status": "Working Draft"
       }
     ]
   },
@@ -166,9 +199,10 @@
     "items": [
       {
         "key": "meetup",
+        "ext": ".jpg",
         "title": "CHNND meetup",
-        "alt": "Black-and-white Chinese-speaking neurodivergent meetup poster with bilingual text, a checklist and an RSVP code for November 12 at the Cross-Cultural Center.",
-        "status": "November 2026 · Past event"
+        "status": "November 12, 2026 · Past event",
+        "alt": "A zebra imagines pizza beside a bilingual invitation to the Chinese-speaking neurodivergent meetup. A checklist offers conversation, support and pizza. An RSVP code sits beside the Cross-Cultural Center location."
       }
     ]
   }

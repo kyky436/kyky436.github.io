@@ -36,6 +36,11 @@ img{width:100%;display:block;margin-bottom:7px}
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 .wall img{height:352px;object-fit:contain;background:#f4f6fa}
 .wall figcaption span{color:#505860}
-.wall:has(figure:nth-child(2):last-child) img{height:490px}
+.wall:has(figure:nth-child(2):last-child):not(:has(.pride)) img{height:490px}
 .wall .meetup{grid-column:1/-1;text-align:center}
 .wall .meetup img{height:748px;background:white}
+.wall:has(.pride){grid-template-columns:1fr;gap:18px}
+.wall:has(.pride) img{height:auto;background:white}
+.wall .gateway,.wall .staff:only-child{grid-column:1/-1}
+.wall .gateway img{height:auto}
+.wall .staff:only-child img{height:660px;background:white}
