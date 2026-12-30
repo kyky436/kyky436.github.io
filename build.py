@@ -2,6 +2,7 @@ import gallery
 """Build the static public pages with Python 3. Keep private materials outside this repository."""
 import json
 from pathlib import Path
+research=json.loads(Path('research.json').read_text())
 from html import escape as e
 
 projects=json.loads(Path('projects.json').read_text())
@@ -13,8 +14,8 @@ def page(title,desc,body,base=''):
 <title>{e(title)} · Karina Keming Yang</title><meta name="description" content="{e(desc)}">
 <link rel="icon" href="{base}assets/star.svg"><link rel="stylesheet" href="{base}assets/style.css"><script src="{base}assets/main.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a><span class="draft-note">Working draft</span>
-<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#posters">Posters</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
+<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a>
+<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#posters">Posters</a><a href="{base}projects/research.html">Research</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><div class="footer-row micro"><span>© Karina Keming Yang</span>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
 
@@ -104,9 +105,15 @@ for i,(slug,p) in enumerate(projects.items(),1):
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
     body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
-home=Path('home.template').read_text().format(move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
+journey = '<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><a class="download" href="../pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></div><div class="case-body journey"><span class="eyebrow">UC Irvine / Cognitive sciences</span><h1>Research <em>journey</em></h1><p class="case-lede">'+e(research['lead'])+'</p>'
+for date,lab,copy in research['entries']:
+    journey+=f'<section><span class="eyebrow">{e(date)}</span><div><h2>{e(lab)}</h2><p>{e(copy)}</p></div></section>'
+journey+='<div class="case-cta">'+link('petr')+' · '+contact+'</div></div></div>'
+(out/'projects/research.html').write_text(page('Research Journey',research['lead'],journey,'../'))
+home=Path('home.template').read_text().format(intro=e(research['intro']),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
 {gallery.highlights()}
 <section id="about" class="container"><h2>About <em>me</em></h2><div><p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
-<p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>
+<p>At UC Irvine, I work on visual perception and rhythm studies. I’m also developing an independent project on how Petr creators choose their names.</p>
+<a class="explore" href="projects/research.html">Research journey →</a><br>
 <a class="explore" href="pdf/Karina-Yang-Portfolio.pdf" download>Download the full portfolio ↓</a></div></section>'''
 (out/'index.html').write_text(page('Field Notes','Karina Keming Yang’s design portfolio at UC Irvine.',home))

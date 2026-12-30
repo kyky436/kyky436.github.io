@@ -5,7 +5,9 @@ from html import escape as e
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import json, shutil, fitz
+import json
+research=json.loads(Path('research.json').read_text())
+import shutil, fitz
 
 data=json.loads(Path('projects.json').read_text())
 media=json.loads(Path('media.json').read_text())
@@ -37,7 +39,7 @@ def title(text):
     return '<h2>'+e(text)+'</h2>'
 def pull(text):
     return '<blockquote>'+e(text)+'</blockquote>'
-sheet('','Portfolio','COVER','DESIGN PORTFOLIO / WORKING DRAFT')
+sheet('','Portfolio','COVER','DESIGN &amp; RESEARCH PORTFOLIO')
 toc=''
 cuts={'dcc':3,'made-of-many':3,'critters':3,'threadback':3,'archive':4,'petr':3,'chnnd':3,'access-translated':3}
 second=['A visual language across campus','From prototype to production','Participation by choice','Beyond the linear thread','From a sentence to a decision','From names to evidence','From flyer to first meetup','Three drafts, one program']
@@ -89,10 +91,14 @@ for i,(slug,p) in enumerate(data.items()):
                 plates+=sections([('Staff carousel' if group['items'][0]['key']=='staff' else 'Reading from a distance',group['note'])])
             sheet(slug,name,plates,label)
     ranges[slug]=(start,len(sheets))
+journey=title('Research journey')+pull(research['lead'])
+journey+=sections([(date,lab+' — '+copy) for date,lab,copy in research['entries']])
+journey+=f'<p><a href="{url}projects/petr.html">Read the Petr case study ↗</a></p>'
+sheet('research','Research journey',journey,'UC IRVINE / COGNITIVE SCIENCES')
 cover=f'''<div class="cover"><div><img class="orbit" src="assets/orbit.svg" alt=""><h1>Karina<br><em>Keming Yang</em></h1>
-<p>I design illustrations, websites and participatory art projects at UC Irvine. Studying cognitive sciences shapes the questions I bring to design, from how people recognize a name to how they remember an idea.</p></div>
+<p>{e(research['intro'])}</p></div>
 <figure><img class="move" src="assets/move.png" alt="{e(media["move"][2])}">Move Together / 2026</figure></div>
-<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></small>
+<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a> · <a href="#p{len(sheets)}">Research journey / {len(sheets)}</a></small>
 <p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>'''
 sheets[0]=sheets[0].replace('<main>COVER</main>',f'<main>{cover}</main>')
@@ -122,7 +128,7 @@ for l in doc[0].get_links():
         pg=doc[0]
         pg.delete_link(l)
         pg.insert_link(dict(kind=fitz.LINK_GOTO,page=int(l['uri'].split('#p')[-1])-1,to=fitz.Point(0,0),**{'from':l['from']}))
-doc.set_toc([[1,p['name'],ranges[k][0]+1] for k,p in data.items()])
+doc.set_toc([[1,p['name'],ranges[k][0]+1] for k,p in data.items()]+[[1,'Research journey',len(sheets)]])
 doc.save(folder/'Karina-Yang-Portfolio.pdf',garbage=4,deflate=True)
 for slug,(a,b) in ranges.items():
     single=fitz.open()
