@@ -133,6 +133,20 @@
         "30 Nov · Funded",
         "Professor Yoo submitted the proposal on behalf of the DCC Student Team. The project received a $1,000 Illuminations Award on November 30, 2026. We moved the proposed main workshop from winter to spring 2027 to allow for a pilot and production. Scheduling and delivery were still ahead in December."
       ]
+    ],
+    "slides": [
+      [
+        "An invitation to make",
+        "critters-steps.png",
+        "Illuminations proposal · 13 October 2026 / 05",
+        "Four steps illustrated with raccoons. Pick a critter, customize its colors or access tools, add personal interests or a setting, then keep it or contribute it to a board, shirt or zine."
+      ],
+      [
+        "Three drafts",
+        "critters-references.png",
+        "Illuminations proposal · Interaction references / 06",
+        "Reference images of a virtual room, stickers and paper dolls illustrate how a quiet book and a collaborative collage wall could inform the workshop."
+      ]
     ]
   },
   "threadback": {
@@ -185,8 +199,8 @@
     "tags": "memory research",
     "heading": "Raccoon|Archives",
     "role": "Independent designer & developer",
-    "status": "Private working system · V3.0.5 and later interface revisions",
-    "summary": "A day to read. A record to question. Designing for rediscovery, authorship and control over personal records.",
+    "status": "Private digital archive · Autobiographical research · December 2026",
+    "summary": "A private digital archive for autobiographical research. I can follow a decision back to the sentence I wrote when I was still weighing my options.",
     "lead": "I built a private archive because I kept losing the distance between what I wrote, what I later remembered, and what a machine thought I meant.",
     "sections": [
       [
@@ -194,86 +208,83 @@
         "A note might begin on my phone, reappear in a post, and eventually become part of a longer journal. Searching could bring back three versions. It could not tell me which words I had actually written at the time."
       ],
       [
-        "11 Nov · The first record",
-        "I began with text, voice, search and recovery. Importing conversations made attribution urgent. A person mentioned in an entry might have written none of it. I kept source text, AI summaries, quotations and edited journals distinct, with a way back from a reading view to the original words."
+        "Whose words?",
+        "I built Raccoon Archives to search journals, conversations, posts and notes in Chinese and English. The earliest record I’ve found dates to June 15, 2018. I label my own words, other speakers, quotations and AI summaries separately. Each edited entry links to its source."
       ],
       [
-        "16–24 Nov · A sharing boundary",
-        "Adding images, posts and more mobile sources made the difference between collecting and publishing concrete. I separated the private archive from the read-only sharing application. A record I want to keep is not necessarily one I want to share."
+        "A day at a time",
+        "I took the charts off the home screen so I could open a day and read. “On this day” brings back things I’ve forgotten to look for. I can also curate photographs, books and creative work in a personal museum."
       ],
       [
-        "01–06 Dec · Giving the day back",
-        "An early dashboard put analytics, project history and connections in front of the journal. I took them off the opening screen and returned to one day at a time. The writing prompt welcomes an unfinished fragment. The archive can do the sorting later."
+        "28 Dec · A private corpus",
+        "From 5,309 deduplicated index entries, I selected 749 records for a private research collection. A local tool filters by date, source and topic, then divides the material into volumes with a shared contents page for reading across AI models."
       ],
       [
-        "Rediscovery",
-        "Search asks me to remember enough to form a query. “On this day” can bring back something I’ve forgotten to look for. I kept a yearly calendar for browsing, removed a repetitive month-by-month matrix and brought scattered collections into one Personal Museum."
+        "One sentence, several uses",
+        "When did I first consider changing my graduation date? I can open a passage in Thought Evolution, return to the original journal, select one sentence and attach it to a branch of the decision tree. Later I can read it in context, alongside the options I set aside."
       ],
       [
-        "A small control",
-        "A large time preview took up reading space. I sketched a line with two movable endpoints instead. It lets me express a range without opening a panel of fields. The sketch below records the design idea."
+        "Raccoon Research Institute",
+        "The five research tools share a source reader. A paragraph copied into two places on the same day appears once in the research view. Both sources remain available. I can check which version I cited, correct an attribution or record a different interpretation without changing the original."
       ],
       [
-        "11–12 Dec · Evidence review",
-        "V3 brought a unified index and source version history. Later revisions added resumable imports, pagination and a review layer for entities, events and relationships. Conflicting accounts can coexist. A proposed relationship needs human review, and a mistaken merge can be undone."
+        "Local verification",
+        "The first integration passed 331 automated tests. I also checked desktop and mobile interactions, followed citations across modules and tested whether permission boundaries held across sources."
       ],
       [
-        "Ownership",
-        "Original text has its own history. Restoring a version, backing up an archive and permanently removing material are different decisions. I rejected wholesale restoration of messages because it could bring back passages I had deliberately excluded."
-      ],
-      [
-        "What I can verify",
-        "The V3 release report documents a synthetic benchmark of 100,000 documents. The test suite covers evidence preservation, duplicate retention and graph review. These checks say something about processing and record integrity. They don’t tell me whether a person finds an old day easier to revisit."
+        "Next steps",
+        "My proposed architecture separates preservation, shared records, research, curation and AI access. I’m still working toward a shared identifier for each event, fuller version histories for projects and decisions, and a way to undo an event merge."
       ]
     ],
     "modules": [
       [
-        "Timeline",
-        "Implemented",
-        "Read one day at a time."
-      ],
-      [
-        "Archives",
-        "Implemented",
-        "Trace a phrase to its source."
-      ],
-      [
-        "Personal Museum",
-        "Basic curation",
-        "Collect and revisit selected material."
+        "Digital Archives",
+        "Preservation",
+        "Import files, search across sources and restore prior versions."
       ],
       [
         "Life Chronicle",
-        "Foundation",
-        "Order events over longer periods."
+        "Reading",
+        "Move from a day to a yearly overview or an offline yearbook."
+      ],
+      [
+        "Personal Museum",
+        "Curation",
+        "Collect images, work and cultural references with personal notes."
       ],
       [
         "Memory Graph",
-        "Review tools implemented",
-        "Inspect evidence behind a relationship."
-      ],
-      [
-        "Project Archaeology",
-        "Research prototype",
-        "Reconstruct how a project developed."
-      ],
-      [
-        "Decision Archaeology",
-        "Planned",
-        "Review the options available at the time."
+        "Relationships",
+        "Trace people, places and projects back to supporting records."
       ],
       [
         "Linguistics Lab",
-        "Planned",
-        "Study changes in language use."
+        "Language",
+        "Compare phrases and code-switching in context across years."
       ],
       [
         "Thought Evolution",
-        "Planned",
-        "Follow recurring and revised ideas."
+        "Interpretation",
+        "Read earlier and later accounts of the same question side by side."
+      ],
+      [
+        "Decision Archaeology",
+        "Choices",
+        "Keep alternatives, constraints and outcomes on a branching timeline."
+      ],
+      [
+        "Project Archaeology",
+        "Process",
+        "Follow revisions, pauses and restarts across multiple sources."
+      ],
+      [
+        "Life Intelligence Engine",
+        "Local implementation",
+        "Check citations, compare expectations with outcomes and export research notes."
       ]
     ],
-    "closing": "I want to be able to read an old sentence, disagree with the person who wrote it, and still find every word exactly where I left it."
+    "closing": "I want to be able to read an old sentence, disagree with the person who wrote it, and still find every word exactly where I left it.",
+    "request": "For a walkthrough of the latest interface and features,"
   },
   "petr": {
     "name": "Naming Under Anonymity",
@@ -281,7 +292,7 @@
     "tags": "research",
     "heading": "Naming under|anonymity.",
     "role": "Undergraduate researcher · March–December 2026",
-    "status": "IRB submitted 27 December 2026 · Review pending at that date",
+    "status": "IRB application submitted · 27 December 2026",
     "summary": "From a philosophy paper to a working corpus of 327 username forms. How can a pseudonym make a creator recognizable?",
     "lead": "How can someone be recognizable without being identifiable?",
     "sections": [
@@ -314,8 +325,23 @@
         "A creator could bring an earlier sticker or a digital design to anchor the conversation. Permission to discuss a piece is separate from permission to photograph, keep or reproduce it."
       ],
       [
-        "27 Dec · Review pending",
-        "I submitted the IRB application on December 27. A searchable handle can identify a creator, so public observations and consented interview material need separate treatment. At this milestone, human-participant research was pending review. No formal interviews or participant findings are reported."
+        "27 Dec · IRB submission",
+        "I submitted the IRB application on December 27. A searchable handle can identify a creator, so public observations and consented interview material need separate treatment."
+      ]
+    ],
+    "request": "For the full study and its latest updates,",
+    "slides": [
+      [
+        "Two names",
+        "petr-title.png",
+        "November 2026 · Research presentation / 01",
+        "Pseudonyms and Recognition. Naming Practices in UCI’s Petr Creator Community, by Karina Keming Yang. A photograph shows illustrated campus stickers."
+      ],
+      [
+        "From names to conventions",
+        "petr-names.png",
+        "November 2026 · A name I saw, and a name I imagined / 05",
+        "I read My Petr Romance as a possible reference to My Chemical Romance. The creator has not confirmed it. I imagined The Petr Network after The Social Network. When do other creators’ names become resources for a new naming choice?"
       ]
     ]
   },
@@ -334,8 +360,12 @@
         "I started CHNND, the Chinese-Speaking Neurodivergent Community, with co-organizer Yanjun Chen, who led graduate student outreach. The DCC provided institutional support. I planned and hosted the meetup and designed the campaign. People could join without a diagnosis, including allies."
       ],
       [
-        "A campus zine",
-        "I explored colorful animal concepts with AI assistance, then composed the flyer in Canva. I used solid lettering for CHINESE-SPEAKING and MEETUP, leaving NEURODIVERGENT outlined between them. The contrast gave the title a rhythm that survived black-and-white printing."
+        "Why a zebra?",
+        "I was exploring animal mascots when I decided to print in black and white to keep costs down. That brought me back to a suggestion Professor Cherlyn Ng made while I was preparing my Illuminations art project. She told me about the zebra as a symbol for people with rare conditions and the old medical saying, “when you hear hoofs, you think of horses, not zebras.”"
+      ],
+      [
+        "A zebra thinking about pizza",
+        "The stripes would come through on a photocopier. The pizza in the thought bubble gave people a glimpse of the evening. In Canva, I set CHINESE-SPEAKING and MEETUP in solid letters and outlined NEURODIVERGENT between them."
       ],
       [
         "One line in two languages",
@@ -355,7 +385,7 @@
       ],
       [
         "12 Nov · First meetup",
-        "We received 19 RSVPs. Seven people attended in person at UCI’s Cross-Cultural Center. I hosted the gathering and left room for casual conversation. One evening tells us who arrived, not whether we built a lasting community."
+        "We received 19 RSVPs. Seven people attended in person at UCI’s Cross-Cultural Center. I hosted the gathering and left room for casual conversation."
       ]
     ]
   },

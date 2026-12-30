@@ -222,3 +222,6 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
  #prints .wall:has(.tea),#prints .wall:has(.gems-print){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .case-body .display-note{max-width:58ch;margin:0 0 44px auto}
+.case-body .request{margin:32px 0;color:var(--quiet)}
+.request a{color:var(--blue)}
+.exhibit img{outline:1px solid var(--line)}

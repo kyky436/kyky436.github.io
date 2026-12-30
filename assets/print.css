@@ -46,3 +46,5 @@ img{width:100%;display:block;margin-bottom:7px}
 .wall:has(.organization){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}
 .wall:has(.organization) img{height:324px}
 .wall:has(.staff) img{background:white}
+.slides figure{margin:0 0 20px}
+.slides img{height:378px;object-fit:contain}

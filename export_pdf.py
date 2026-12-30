@@ -40,7 +40,7 @@ def pull(text):
 sheet('','Portfolio','COVER','DESIGN PORTFOLIO / WORKING DRAFT')
 toc=''
 cuts={'dcc':3,'made-of-many':3,'critters':3,'threadback':3,'archive':4,'petr':3,'chnnd':3,'access-translated':3}
-second=['A visual language across campus','From prototype to production','Participation by choice','Beyond the linear thread','A reading-first redesign','From names to evidence','From flyer to first meetup','Three drafts, one program']
+second=['A visual language across campus','From prototype to production','Participation by choice','Beyond the linear thread','From a sentence to a decision','From names to evidence','From flyer to first meetup','Three drafts, one program']
 for i,(slug,p) in enumerate(data.items()):
     start=len(sheets)
     name=p['name']
@@ -69,15 +69,19 @@ for i,(slug,p) in enumerate(data.items()):
         html=Path('projects/threadback.html').read_text()
         rest+='<div class="diagram"><svg'+html.split('<svg',1)[1].split('</svg>')[0]+'</svg><small>Explanatory diagram<br>Solid / version history<br>Dashed / possible influence</small></div>'
     if slug=='archive':
-        rest+='<div class="quote">────○══════○────<br><small>Time selection sketch / Two endpoints on one line</small></div>'
+        rest+='<div class="quote">────○══════○────<br><small>Date range sketch · Move either endpoint to narrow the years in view.</small></div>'
     if slug=='chnnd':
         rest+=strip(['About 32 posted flyers','19 RSVPs','7 people in person'])
     if slug=='made-of-many':
         rest+=f'<p><a href="{media["prototype"][3]}">Open prototype ↗</a>　 <a href="{media["wordpress"][3]}">Visit WordPress site ↗</a></p>'
+    request=f'<p><small>{e(p["request"])} <a href="{contact}">contact me on LinkedIn</a>.</small></p>' if 'request' in p else ''
     sheet(slug,name,rest,label)
+    if p.get('slides'):
+        slides=''.join(f'<figure><a href="{url}assets/{file}"><img src="assets/{file}" alt="{e(alt)}">{e(cap)}</a></figure>' for _,file,cap,alt in p['slides'])
+        sheet(slug,name,'<div class="slides">'+slides+'</div>'+request,label)
     if slug=='archive':
         mods=''.join(f'<div class="module"><strong>{e(a)}</strong><small>{e(b)}</small><span>{e(c)}</span></div>' for a,b,c in p['modules'])
-        sheet(slug,name,title('Inside the archive')+mods+pull(p['closing']),label)
+        sheet(slug,name,title('Inside Raccoon Archives')+mods+pull(p['closing'])+request,label)
     if slug in ('dcc','chnnd'):
         for group in (gallery.groups[:-1] if slug=='dcc' else gallery.groups[-1:]):
             plates=title(group['title'])+gallery.wall(group['items'],url,True)

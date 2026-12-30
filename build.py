@@ -74,6 +74,9 @@ for i,(slug,p) in enumerate(projects.items(),1):
     <div class="case-body">'''
     for label,copy in p['sections']:
         body+=section(label,copy)
+        for anchor,file,caption,alt in p.get('slides',[]):
+            if anchor==label:
+                body+=exhibit(file,caption,alt)
         if label=='Walk → Move':
             body+='<div class="revision"><span class="eyebrow">Slogan revision</span><p><s>Walk</s> <em>Move</em> Together.</p></div>'
         if label=='Posters and wayfinding':
@@ -95,7 +98,9 @@ for i,(slug,p) in enumerate(projects.items(),1):
         if label=='From wall to RSVP':
             body+=milestones('Two different counts',[('Discovery · Early check','3 of 10 respondents mentioned a flyer.'),('First gathering · 12 Nov','19 RSVPs. 7 in-person attendees.')])
     if slug=='archive':
-        body+='<h2 class="module-title">Inside the archive</h2><dl class="modules">'+''.join(f'<div><dt>{e(m)}</dt><dd class="micro">{e(status)}</dd><dd>{e(copy)}</dd></div>' for m,status,copy in p['modules'])+'</dl><blockquote>'+e(p['closing'])+'</blockquote>'
+        body+='<h2 class="module-title">Raccoon Archives · 浣熊档案库</h2><dl class="modules">'+''.join(f'<div><dt>{e(m)}</dt><dd class="micro">{e(status)}</dd><dd>{e(copy)}</dd></div>' for m,status,copy in p['modules'])+'</dl><blockquote>'+e(p['closing'])+'</blockquote>'
+    if 'request' in p:
+        body+=f'<p class="request"><small>{e(p["request"])} <a href="https://www.linkedin.com/in/karina-keming-yang-37ar653/">contact me on LinkedIn</a>.</small></p>'
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
     body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
