@@ -49,7 +49,8 @@
         "Different spaces · Working drafts",
         "For October’s LGBT Resource Center pop-up, I layered torn paper and bold lettering over rainbow swirls. I tried a jewel collage in a later draft. A wellness collaboration called for softer lavender, peach and organic forms. The shared rule was a clear place to find the event details."
       ]
-    ]
+    ],
+    "stage": "Published + drafts"
   },
   "made-of-many": {
     "name": "Made of Many",
@@ -87,9 +88,11 @@
       ],
       [
         "What survived implementation",
-        "I coordinated with UCI OIT, Student Affairs IT and CampusPress on the move from development to production. A site future staff could edit mattered more than preserving every interaction. The two screenshots show separate builds. Neither the prototype nor the migration amounts to a formal accessibility audit."
+        "I coordinated with UCI OIT, Student Affairs IT and CampusPress on the move from development to production. A site future staff could edit mattered more than preserving every interaction. The two screenshots show separate builds."
       ]
-    ]
+    ],
+    "stage": "Live site + prototype",
+    "tools": "I directed the interaction and rebuilt the site in WordPress. Codex assisted with prototype code."
   },
   "critters": {
     "name": "Doodle, Color & Collage!",
@@ -147,7 +150,8 @@
         "Illuminations proposal · Interaction references / 06",
         "Reference images of a virtual room, stickers and paper dolls illustrate how a quiet book and a collaborative collage wall could inform the workshop."
       ]
-    ]
+    ],
+    "stage": "Funded · In development"
   },
   "threadback": {
     "name": "Threadback",
@@ -191,14 +195,16 @@
         "2.0 · Design direction",
         "The proposed zoom moves from a global map into a project’s branches and then into an individual source. Each level reveals different information. Automatic semantic links, explanations of conceptual changes and cross-platform integration remain open problems. The next evaluation would ask whether a reader can trace a decision and distinguish evidence from a plausible guess."
       ]
-    ]
+    ],
+    "stage": "Prototype",
+    "tools": "I defined the use cases and explored the semantic map. Mike Chen built the early desktop prototypes and explored AI document summaries."
   },
   "archive": {
     "name": "Raccoon Archives",
     "type": "Digital archives",
     "tags": "memory research",
     "heading": "Raccoon|Archives",
-    "role": "Independent designer & developer",
+    "role": "Product design & information architecture",
     "status": "Private digital archive · Autobiographical research · December 2026",
     "summary": "A private digital archive for autobiographical research. I can follow a decision back to the sentence I wrote when I was still weighing my options.",
     "lead": "I built a private archive because I kept losing the distance between what I wrote, what I later remembered, and what a machine thought I meant.",
@@ -213,7 +219,7 @@
       ],
       [
         "A day at a time",
-        "I took the charts off the home screen so I could open a day and read. “On this day” brings back things I’ve forgotten to look for. I can also curate photographs, books and creative work in a personal museum."
+        "I cut the extra dashboard pages and kept a calendar on the Timeline. I can pick a day and read it. “On this day” brings back entries I’ve forgotten to look for. To compare periods, I gave the date range two movable endpoints."
       ],
       [
         "28 Dec · A private corpus",
@@ -284,17 +290,19 @@
       ]
     ],
     "closing": "I want to be able to read an old sentence, disagree with the person who wrote it, and still find every word exactly where I left it.",
-    "request": "For a walkthrough of the latest interface and features,"
+    "request": "For a walkthrough of the latest interface and features,",
+    "stage": "Private application",
+    "tools": "I chose the scope, navigation and rules for cleaning records. Codex implemented much of the indexing, search, task queue and test code."
   },
   "petr": {
-    "name": "Naming Under Anonymity",
+    "name": "Naming Under Pseudonymity",
     "type": "Cultural inquiry",
     "tags": "research",
-    "heading": "Naming under|anonymity.",
+    "heading": "Naming Under|Pseudonymity",
     "role": "Undergraduate researcher · March–December 2026",
     "status": "IRB application submitted · 27 December 2026",
-    "summary": "From a philosophy paper to a working corpus of 327 username forms. How can a pseudonym make a creator recognizable?",
-    "lead": "How can someone be recognizable without being identifiable?",
+    "summary": "How do a chosen name and a familiar costume help people recognize a Petr creator across sticker drops?",
+    "lead": "Can a creator build a reputation in a community while keeping their legal name private?",
     "sections": [
       [
         "Two names",
@@ -306,7 +314,7 @@
       ],
       [
         "A change in terms",
-        "Discussions with researchers and my faculty adviser, Tom Boellstorff, pushed me to separate anonymity from pseudonymity. A persistent pseudonym can accumulate a reputation while a person’s everyday identity stays private. I expanded the question to include what others recognize and how naming conventions travel."
+        "My adviser, Professor Tom Boellstorff, helped me separate anonymity from pseudonymity. A creator can return to each drop in a familiar costume and under the same name. I’m asking how people learn to recognize that public persona, or “petrsona,” across encounters."
       ],
       [
         "Choosing an entry point",
@@ -314,19 +322,19 @@
       ],
       [
         "18 Nov · Coding structure",
-        "I organized 327 username forms into a preliminary corpus and built a 46-field worksheet. A spelling, a possible reference and a reviewer’s confidence belong in different fields. An account may be shared or renamed, so these forms cannot be counted as individual creators."
+        "My November 18, 2026 worksheet tracks 327 username forms across 46 fields. In a December 1 discussion, I reported 314 names. I can’t reconcile the two counts from the records alone. Neither measures individual creators. People can rename an account or share one."
       ],
       [
         "Research design",
         "I developed a study question and drafted participant information and consent materials. The plan invites adult creators who have contributed to individual or shared UCI petr accounts. A private interview would usually take 20–45 minutes, online or on campus."
       ],
       [
-        "Optional artifacts",
-        "A creator could bring an earlier sticker or a digital design to anchor the conversation. Permission to discuss a piece is separate from permission to photograph, keep or reproduce it."
+        "Credit and consent",
+        "A creator might want credit under a stage name. I would ask separately about attribution, discussing a sticker, and permission to photograph or reproduce it. A searchable handle can lead back to a person."
       ],
       [
         "27 Dec · IRB submission",
-        "I submitted the IRB application on December 27. A searchable handle can identify a creator, so public observations and consented interview material need separate treatment."
+        "I submitted the IRB application on December 27. The interview plan keeps public observations separate from material shared with consent."
       ]
     ],
     "request": "For the full study and its latest updates,",
@@ -343,7 +351,9 @@
         "November 2026 · A name I saw, and a name I imagined / 05",
         "I read My Petr Romance as a possible reference to My Chemical Romance. The creator has not confirmed it. I imagined The Petr Network after The Social Network. When do other creators’ names become resources for a new naming choice?"
       ]
-    ]
+    ],
+    "stage": "IRB submitted",
+    "tools": "I designed the coding categories and reviewed interpretations. Codex assisted with collecting and checking public names."
   },
   "chnnd": {
     "name": "CHNND",
@@ -387,7 +397,9 @@
         "12 Nov · First meetup",
         "We received 19 RSVPs. Seven people attended in person at UCI’s Cross-Cultural Center. I hosted the gathering and left room for casual conversation."
       ]
-    ]
+    ],
+    "stage": "Event held",
+    "tools": "I designed the campaign, took the photographs and directed the edit. Codex assisted with frame alignment and video rendering."
   },
   "access-translated": {
     "name": "Access, Translated",
@@ -399,6 +411,10 @@
     "summary": "A workshop sequence for finding words to describe an access need without having to disclose a diagnosis.",
     "lead": "How do you ask for support when you don’t have words for what’s happening?",
     "sections": [
+      [
+        "Eight tools for one crab",
+        "In Chinese, 蟹八件 is a set of eight tools for eating crab. Each reaches a different part of the shell. I thought about the time and money it can take to find the right words for discomfort. Could a few everyday questions help someone describe a barrier and ask for a change?"
+      ],
       [
         "An invitation before a label",
         "At DCC tables, students sometimes noticed an illustrated animal before asking about the organization. I borrowed that sequence for public education. A character can open a conversation about sensory discomfort, attention or communication without asking someone to identify themselves."
@@ -427,6 +443,7 @@
         "What would count as learning?",
         "Picking up a sticker shows exposure. Responding to a scenario or trying a more specific request is a different kind of participation. I proposed testing reusable scenario cards and bilingual facilitator materials before delivery. This is education, with no screening or diagnostic component. The proposal does not establish an award or program launch."
       ]
-    ]
+    ],
+    "stage": "Grant proposal"
   }
 }

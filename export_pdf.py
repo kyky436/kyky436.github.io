@@ -48,7 +48,7 @@ for i,(slug,p) in enumerate(data.items()):
     name=p['name']
     toc+=f'<a class="entry" href="#p{start+1}"><b>{i+1:02}</b><span>{e(name)}</span><small>{e(p["type"])}</small><b>{start+1:02}</b></a>'
     headline=p['heading'].split('|')
-    head=f'<h1>{e(headline[0])} <em>{e(headline[1])}</em></h1><small>{e(p["role"])}<br>{e(p["status"])}</small>'
+    head=f'<h1>{e(headline[0])} <em>{e(headline[1])}</em></h1><small>{e(p["role"])}<br>{e(p["stage"])} · {e(p["status"])}</small>'
     first=head+pull(p['lead'])
     label=f'{i+1:02} / {p["type"].upper()}'
     visual={
@@ -76,7 +76,9 @@ for i,(slug,p) in enumerate(data.items()):
         rest+=strip(['About 32 posted flyers','19 RSVPs','7 people in person'])
     if slug=='made-of-many':
         rest+=f'<p><a href="{media["prototype"][3]}">Open prototype ↗</a>　 <a href="{media["wordpress"][3]}">Visit WordPress site ↗</a></p>'
-    request=f'<p><small>{e(p["request"])} <a href="{contact}">contact me on LinkedIn</a>.</small></p>' if 'request' in p else ''
+    request=f'<p><small>{e(p["request"])} <a href="mailto:keminy1@uci.edu">email me</a>.</small></p>' if 'request' in p else ''
+    if 'tools' in p:
+        rest+=sections([('Tools & AI assistance',p['tools'])])
     sheet(slug,name,rest,label)
     if p.get('slides'):
         slides=''.join(f'<figure><a href="{url}assets/{file}"><img src="assets/{file}" alt="{e(alt)}">{e(cap)}</a></figure>' for _,file,cap,alt in p['slides'])
@@ -98,7 +100,7 @@ sheet('research','Research journey',journey,'UC IRVINE / COGNITIVE SCIENCES')
 cover=f'''<div class="cover"><div><img class="orbit" src="assets/orbit.svg" alt=""><h1>Karina<br><em>Keming Yang</em></h1>
 <p>{e(research['intro'])}</p></div>
 <figure><img class="move" src="assets/move.png" alt="{e(media["move"][2])}">Move Together / 2026</figure></div>
-<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a> · <a href="#p{len(sheets)}">Research journey / {len(sheets)}</a></small>
+<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a> · <a href="#p{len(sheets)}">Research journey / {len(sheets)}</a> · <a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a></small>
 <p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>'''
 sheets[0]=sheets[0].replace('<main>COVER</main>',f'<main>{cover}</main>')

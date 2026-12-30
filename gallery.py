@@ -10,6 +10,10 @@ def figure(item,base='../',pdf=False):
     loading='loading="lazy" decoding="async" ' if base=='../' and not pdf and item['key']!='meetup' else ''
     target=base+src
     image=src if pdf else target
+    if base=='':
+        key=item['key']
+        target='projects/chnnd.html' if key=='meetup' else 'projects/dcc.html#work-'+key
+        item=dict(item,status='Fall 2026 · '+('Digital signage' if key=='gateway' else 'Event poster')+' · Published')
     caption=f"{e(item['title'])}<br><span>{e(item['status'])}</span>"
     return f'''<figure class="plate {item['key']}"><a href="{target}"><img {loading}src="{image}" alt="{e(item['alt'])}"></a><figcaption>{caption}</figcaption></figure>'''
 
@@ -25,7 +29,7 @@ def collection():
         'time':'A kitchen timer turns time management into an object that belongs on the Nuggets of Advice menu.',
         'map':'I paired each center’s address with its own map so students can check which building to head for.'
     }
-    picks=''.join('<div>'+figure(works[k])+'<p>'+e(copy)+'</p></div>' for k,copy in choices.items())
+    picks=''.join(f'<div id="work-{k}">'+figure(works[k])+'<p>'+e(copy)+'</p></div>' for k,copy in choices.items())
     archive=''.join('<h3>'+e(g['title'])+'</h3>'+wall(g['items'])+('<p class="display-note">'+e(g['note'])+'</p>' if 'note' in g else '') for g in groups[:-1])+'</div>'
 
     return ('<div id="prints"><h3>Six design decisions</h3><div class="picks">'+picks+

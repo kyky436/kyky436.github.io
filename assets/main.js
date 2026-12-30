@@ -5,4 +5,6 @@ filters.forEach(btn => btn.addEventListener('click', () => {
   const choice = btn.dataset.filter;
   filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
   cards.forEach(card => { card.hidden = choice !== 'all' && !card.dataset.category.split(' ').includes(choice); });
+  const total=cards.filter(card=>!card.hidden).length;
+  document.getElementById('result-count').textContent=total+' projects shown for '+btn.textContent;
 }));

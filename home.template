@@ -3,10 +3,10 @@
 <span class="eyebrow">Field notes / Design portfolio</span>
 <h1 id="name"><img class="orbit" src="assets/orbit.svg" alt="">Karina<br><em>Keming Yang</em></h1>
 <p>{intro}</p>
-<div class="actions"><a href="#work" class="explore">Browse projects ↓</a><a class="download" href="pdf/Karina-Yang-Portfolio.pdf" download>Portfolio PDF ↓</a><a class="explore" href="pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></div>
-</div>
+<div class="actions"><a href="#work" class="explore">Browse projects ↓</a><a class="download" href="pdf/Karina-Yang-Portfolio.pdf" download>Download portfolio · PDF · Dec 2026</a><a class="explore" href="pdf/Karina-Yang-Resume.pdf">Résumé · PDF · Dec 2026 ↗</a></div>
+<a class="email" href="mailto:keminy1@uci.edu">keminy1@uci.edu</a></div>
 <figure id="gallery"><a href="projects/dcc.html">
-<div class="filebar"><span>move-together.png</span><i aria-hidden="true"></i><span>01 / 08</span></div>
+<div class="filebar"><span>move-together.png</span><i aria-hidden="true"></i><span>Project 01</span></div>
 <img width="1168" height="1346" src="assets/move.png" alt="{move_alt}">
 </a><figcaption><span>Move Together</span><span>Illustration / 2026 ↗</span></figcaption></figure>
 </section>
@@ -19,3 +19,10 @@
 <button class="filter" data-filter="research" aria-pressed="false">Research</button>
 <button class="filter" data-filter="art" aria-pressed="false">Art &amp; illustration</button>
 </div></div>
+
+<div class="paths"><span class="micro">Start with</span>
+<a href="projects/archive.html">Product design · 05</a>
+<a href="projects/petr.html">Design research · 06</a>
+<a href="projects/research.html#urop">Speech &amp; rhythm · UROP Fellow</a>
+<a href="projects/critters.html">Participatory art · 03</a></div>
+<span class="sr" role="status" aria-live="polite" id="result-count"></span>

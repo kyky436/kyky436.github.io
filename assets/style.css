@@ -239,3 +239,11 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
 .picks p{font-size:16px;line-height:1.45;margin-top:8px}
 #archive summary{padding:20px 0;margin:36px 0 0;color:var(--blue);border-block:1px solid;font:clamp(24px,4vw,36px) var(--serif)}
 @media(max-width:650px){.picks{grid-template-columns:1fr}.top-nav a:last-child{display:none}}
+.stage{display:inline-block;font:12px/1.4 var(--mono);color:var(--blue);border:1px solid #a9b8e3;border-radius:2em;padding:4px 10px;margin:10px 4px 5px 0}
+.email{display:inline-block;color:var(--blue);margin:18px 0}
+.paths{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:20px 0;color:var(--blue);font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.petr h1{font-size:clamp(38px,6.6vw,94px)}
+@media(max-width:860px){.petr h1{font-size:min(14vw,82px)}}
+.picks>div,#urop{scroll-margin-top:28px}
+a>span[aria-hidden]{margin-inline:.15em}

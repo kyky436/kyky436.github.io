@@ -9,15 +9,20 @@ projects=json.loads(Path('projects.json').read_text())
 media=json.loads(Path('media.json').read_text())
 contact='<a href="https://www.linkedin.com/in/karina-keming-yang-37ar653/">LinkedIn ↗</a>'
 
-def page(title,desc,body,base=''):
+import re
+def page(*args):
+    html=render_page(*args)
+    return re.sub(r'(?<!aria-hidden="true">)([↗↓↑→←])',r'<span aria-hidden="true"></span>',html)
+
+def render_page(title,desc,body,base=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>{e(title)} · Karina Keming Yang</title><meta name="description" content="{e(desc)}">
 <link rel="icon" href="{base}assets/star.svg"><link rel="stylesheet" href="{base}assets/style.css"><script src="{base}assets/main.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a>
+<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="K. — Karina Yang home">K.</a>
 <nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#posters">Posters</a><a href="{base}projects/research.html">Research</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
 <main id="main">{body}</main>
-<footer class="footer"><div class="container"><div class="footer-row micro"><span>© Karina Keming Yang</span>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
+<footer class="footer"><div class="container"><div class="footer-row micro"><span>© Karina Keming Yang</span><a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
 
 def pair(keys,base='../'):
     out=''
@@ -67,11 +72,11 @@ def exhibit(file,caption,alt):
     return f'<figure class="exhibit"><a href="../assets/{file}"><img src="../assets/{file}" alt="{e(alt)}"></a><figcaption>{e(caption)}</figcaption></figure>'
 rows=''
 for i,(slug,p) in enumerate(projects.items(),1):
-    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
+    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><span class="stage">{e(p['stage'])}</span><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
     first,last=p['heading'].split('|')
     body=f'''<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><span>{i:02} / {len(projects):02}</span><a class="download" href="../pdf/{slug}.pdf" download>Project PDF ↓</a></div>
     <section class="case-hero {slug}"><div><span class="eyebrow">{e(p['name'])} / {e(p['role'])}</span>
-    <h1>{e(first)} <em>{e(last)}</em></h1><p class="case-lede">{e(p['lead'])}</p><span class="micro">{e(p['status'])}</span></div>{openings[slug]}</section>
+    <h1>{e(first)} <em>{e(last)}</em></h1><p class="case-lede">{e(p['lead'])}</p><span class="stage">{e(p['stage'])}</span> <span class="micro">{e(p['status'])}</span></div>{openings[slug]}</section>
     <div class="case-body">'''
     for label,copy in p['sections']:
         body+=section(label,copy)
@@ -100,14 +105,17 @@ for i,(slug,p) in enumerate(projects.items(),1):
             body+=milestones('Two different counts',[('Discovery · Early check','3 of 10 respondents mentioned a flyer.'),('First gathering · 12 Nov','19 RSVPs. 7 in-person attendees.')])
     if slug=='archive':
         body+='<h2 class="module-title">Raccoon Archives · 浣熊档案库</h2><dl class="modules">'+''.join(f'<div><dt>{e(m)}</dt><dd class="micro">{e(status)}</dd><dd>{e(copy)}</dd></div>' for m,status,copy in p['modules'])+'</dl><blockquote>'+e(p['closing'])+'</blockquote>'
+    if 'tools' in p:
+        body+=section('Tools & AI assistance',p['tools'])
     if 'request' in p:
-        body+=f'<p class="request"><small>{e(p["request"])} <a href="https://www.linkedin.com/in/karina-keming-yang-37ar653/">contact me on LinkedIn</a>.</small></p>'
+        body+=f'<p class="request"><small>{e(p["request"])} <a href="mailto:keminy1@uci.edu">email me</a>.</small></p>'
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
     body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
 journey = '<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><a class="download" href="../pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></div><div class="case-body journey"><span class="eyebrow">UC Irvine / Cognitive sciences</span><h1>Research <em>journey</em></h1><p class="case-lede">'+e(research['lead'])+'</p>'
 for date,lab,copy in research['entries']:
-    journey+=f'<section><span class="eyebrow">{e(date)}</span><div><h2>{e(lab)}</h2><p>{e(copy)}</p></div></section>'
+    anchor=' id="urop"' if date=='March 2026' else ''
+    journey+=f'<section{anchor}><span class="eyebrow">{e(date)}</span><div><h2>{e(lab)}</h2><p>{e(copy)}</p></div></section>'
 journey+='<div class="case-cta">'+link('petr')+' · '+contact+'</div></div></div>'
 (out/'projects/research.html').write_text(page('Research Journey',research['lead'],journey,'../'))
 home=Path('home.template').read_text().format(intro=e(research['intro']),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
