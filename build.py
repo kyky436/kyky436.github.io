@@ -1,3 +1,4 @@
+import gallery
 """Build the static public pages with Python 3. Keep private materials outside this repository."""
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ def page(title,desc,body,base=''):
 <link rel="icon" href="{base}assets/star.svg"><link rel="stylesheet" href="{base}assets/style.css"><script src="{base}assets/main.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a><span class="draft-note">Working draft</span>
-<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
+<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#posters">Posters</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><div class="footer-row micro"><span>© Karina Keming Yang</span>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
 
@@ -54,8 +55,8 @@ openings={
 'petr':panel('Research notebook · Question development',route('March / Names and reference','June / Campus sticker culture','November / Coding and interpretation','December / IRB submission')),
 'chnnd':panel('Chinese-Speaking Neurodivergent Community',route('An invitation in two languages','A poster on campus','A gathering on November 12')),
 'access-translated':panel('Proposed workshop · Independent project',route('Notice the situation','Describe the barrier','Explore an adjustment'))}
+openings['chnnd']=gallery.figure(gallery.works['meetup'])
 if private:
-    openings['chnnd']='''<figure class="meetup"><a href="../assets/meetup.webp"><img src="../assets/meetup.webp" alt="Black-and-white Chinese-Speaking Neurodivergent Meetup flyer with outlined lettering, a bilingual explanation, RSVP code and checklist for November 12 at the Cross-Cultural Center."></a><figcaption>Private Canva preview · November 2026</figcaption></figure>'''
     openings['threadback']='''<figure><a href="../assets/nov2.webp"><img src="../assets/nov2.webp" alt="Early Threadback desktop prototype with a dotted line linking a sequence of files."></a><figcaption>Mike Chen · Desktop prototype · 19 Nov 2026</figcaption></figure>'''
 def milestones(title,items):
     return '<section class="sequence"><h2>'+e(title)+'</h2><div>'+''.join(f'<div class="step"><span class="eyebrow">{e(key)}</span><p>{e(value)}</p></div>' for key,value in items)+'</div></section>'
@@ -75,8 +76,8 @@ for i,(slug,p) in enumerate(projects.items(),1):
         body+=section(label,copy)
         if label=='Walk → Move':
             body+='<div class="revision"><span class="eyebrow">Slogan revision</span><p><s>Walk</s> <em>Move</em> Together.</p></div>'
-        if label=='Posters and wayfinding' and private:
-            body+=exhibit('print-review.jpg','Private review only · Canva previews · Working drafts','Nine draft thumbnails. Four Nuggets of Advice designs, LGBTRC gem collage, DSC and DCC comparison chart, two-center map, Transfer Center pop-up and Coffee and Tea announcement.')
+        if label=='Posters and wayfinding':
+            body+=gallery.collection()
         if label=='Choosing an entry point' and private:
             body+=exhibit('petr-02.png','Private review · October 2026 proposal / 02','One name, several research problems. The question is how creators choose pseudonyms for themselves, not how they title stickers.')
             body+=exhibit('petr-03.png','Private review · October 2026 proposal / 03','Methodological inspiration. A participant chooses a meaningful object. For petr, the creator’s pseudonym becomes the starting point of a semi-structured interview.')
@@ -98,7 +99,7 @@ for i,(slug,p) in enumerate(projects.items(),1):
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
     body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
-home=Path('home.template').read_text().format(move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
+home=Path('home.template').read_text().format(posters=gallery.highlights(),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
 <section id="about" class="container"><h2>About <em>me</em></h2><div><p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>
 <a class="explore" href="pdf/Karina-Yang-Portfolio.pdf" download>Download the full portfolio ↓</a></div></section>'''

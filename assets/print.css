@@ -33,3 +33,9 @@ img{width:100%;display:block;margin-bottom:7px}
 .strip>div{flex:1;font-size:18px}
 .quote{display:block;font-size:23px}
 .diagram svg{width:280px;font-size:18px}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.wall img{height:352px;object-fit:contain;background:#f4f6fa}
+.wall figcaption span{color:#505860}
+.wall:has(figure:nth-child(2):last-child) img{height:490px}
+.wall .meetup{grid-column:1/-1;text-align:center}
+.wall .meetup img{height:748px;background:white}

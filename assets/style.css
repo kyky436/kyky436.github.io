@@ -182,3 +182,16 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
  .actions .download{font-size:13px;padding:6px 10px}
  .filters button{font-size:14px}
 }
+#posters{padding:44px 0 64px;border-top:1px solid}
+#posters h2{margin-bottom:30px}
+#prints{padding-bottom:48px}
+#prints h3{border-top:1px dotted var(--blue);padding:24px 0;font:clamp(32px,4vw,48px)/1.1 var(--serif);letter-spacing:-.02em}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;margin-bottom:36px}
+.plate figcaption{display:block;letter-spacing:0}
+.plate span{color:var(--blue)}
+.wall a{display:grid;align-items:center;aspect-ratio:3/4;background:#f2f4f8;outline:1px solid #171b211a;outline-offset:-1px}
+.wall a:is(:hover,:focus-visible){outline:2px solid var(--blue)}
+.wall img{height:100%;object-fit:contain;min-height:0}
+.wall a{grid-template-rows:100%}
+@media(max-width:850px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.nav .draft-note{display:none}}

@@ -1,3 +1,4 @@
+import gallery
 """Run after python build.py. Requires Playwright, Chromium and PyMuPDF."""
 from pathlib import Path
 from html import escape as e
@@ -77,6 +78,9 @@ for i,(slug,p) in enumerate(data.items()):
     if slug=='archive':
         mods=''.join(f'<div class="module"><strong>{e(a)}</strong><small>{e(b)}</small><span>{e(c)}</span></div>' for a,b,c in p['modules'])
         sheet(slug,name,title('Inside the archive')+mods+pull(p['closing']),label)
+    if slug in ('dcc','chnnd'):
+        for group in (gallery.groups[:-1] if slug=='dcc' else gallery.groups[-1:]):
+            sheet(slug,name,title(group['title'])+gallery.wall(group['items'],url,True),label)
     ranges[slug]=(start,len(sheets))
 cover=f'''<div class="cover"><div><img class="orbit" src="assets/orbit.svg" alt=""><h1>Karina<br><em>Keming Yang</em></h1>
 <p>I design illustrations, websites and participatory art projects at UC Irvine. Studying cognitive sciences shapes the questions I bring to design, from how people recognize a name to how they remember an idea.</p></div>

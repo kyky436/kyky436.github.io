@@ -10,6 +10,7 @@
 <img width="1168" height="1346" src="assets/move.png" alt="{move_alt}">
 </a><figcaption><span>Move Together</span><span>Illustration / 2026 ↗</span></figcaption></figure>
 </section>
+{posters}
 <section class="container" id="work">
 <div class="workhead"><h2>Selected <em>work</em></h2>
 <div class="filters" hidden role="group" aria-label="Filter projects">

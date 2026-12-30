@@ -1,0 +1,175 @@
+[
+  {
+    "title": "Nuggets of Advice",
+    "items": [
+      {
+        "key": "nuggets",
+        "title": "Series poster",
+        "alt": "A woven basket holds chicken nuggets, a pencil and a clock under white lettering on a red field.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "notes",
+        "title": "Note-taking",
+        "alt": "A lined library checkout card doubles as a workshop invitation, with nuggets peeking out of the corners.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "reading",
+        "title": "Reading, but easier",
+        "alt": "An open book pairs a reading workshop menu with illustrations of nuggets and dipping sauce.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "time",
+        "title": "Time management",
+        "alt": "A yellow kitchen timer with a red dial sits beside a carton of nuggets.",
+        "status": "Working Draft"
+      }
+    ]
+  },
+  {
+    "title": "Campus invitations",
+    "items": [
+      {
+        "key": "tea",
+        "title": "Coffee & Tea with DCC",
+        "alt": "Four illustrated cups in two rows invite students to tea on Tuesdays at the Cross-Cultural Center.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "gems",
+        "title": "LGBTRC × DCC",
+        "alt": "Multicolored gems spell out the two centers’ initials on textured black paper.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "transfer",
+        "title": "Transfer Student Center",
+        "alt": "Transit lines and station dots converge below the title of a February pop-up.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "staff",
+        "title": "Meet the DCC team",
+        "alt": "Torn paper and tape hold the fall staff carousel title against diagonal disability pride stripes.",
+        "status": "Fall 2026"
+      }
+    ]
+  },
+  {
+    "title": "Finding the two centers",
+    "items": [
+      {
+        "key": "map",
+        "title": "Pop-up map",
+        "alt": "Two campus map details on a blue field locate DCC and DSC for the February pop-up.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "comparison",
+        "title": "Services and culture",
+        "alt": "A raccoon and an anteater frame a comparison of disability accommodations and cultural programming.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "directory",
+        "title": "Contact guide",
+        "alt": "Blue and yellow headings separate the two centers’ locations, services and contact information.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "map-social",
+        "title": "Map / Instagram",
+        "alt": "A 3:4 version of the blue guide pairs each center’s map with its address.",
+        "status": "Working Draft"
+      }
+    ]
+  },
+  {
+    "title": "DCC on campus",
+    "items": [
+      {
+        "key": "marquee",
+        "title": "Student Center / portrait",
+        "alt": "A trail of blue and gold dots winds from the center name to two illustrated mascots.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "sign",
+        "title": "Student Center / landscape",
+        "alt": "A wide cream sign centers the Disability Cultural Center name above its community keywords.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "wellness",
+        "title": "Wellness Center pop-up",
+        "alt": "A layered profile in pink and violet faces a list of activities for the October pop-up.",
+        "status": "Fall 2026"
+      },
+      {
+        "key": "map-print",
+        "title": "Map / US Letter",
+        "alt": "The two blue campus maps are arranged vertically for a letter-size handout.",
+        "status": "Working Draft"
+      }
+    ]
+  },
+  {
+    "title": "Lettering and layout studies",
+    "items": [
+      {
+        "key": "serif",
+        "title": "Nuggets / serif",
+        "alt": "White serif letters fill the red arch above a woven basket.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "narrow",
+        "title": "Nuggets / condensed",
+        "alt": "Tall, narrow type leaves space for the basket illustration.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "round",
+        "title": "Nuggets / rounded",
+        "alt": "Rounded white capitals sit above a basket of study supplies and nuggets.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "spread",
+        "title": "Reading / flat spread",
+        "alt": "An alternate layout places the reading menu on a flat two-page spread.",
+        "status": "Working Draft"
+      }
+    ]
+  },
+  {
+    "title": "Print and social formats",
+    "items": [
+      {
+        "key": "gems-print",
+        "title": "LGBTRC × DCC / flyer",
+        "alt": "Gem lettering and small stars frame a black pop-up flyer adapted for print.",
+        "status": "Working Draft"
+      },
+      {
+        "key": "transfer-social",
+        "title": "Transfer / Instagram",
+        "alt": "The transit map shifts around the February event details in a 4:5 layout.",
+        "status": "Working Draft"
+      }
+    ]
+  },
+  {
+    "title": "A bilingual invitation",
+    "items": [
+      {
+        "key": "meetup",
+        "title": "CHNND meetup",
+        "alt": "Black-and-white Chinese-speaking neurodivergent meetup poster with bilingual text, a checklist and an RSVP code for November 12 at the Cross-Cultural Center.",
+        "status": "November 2026 · Past event"
+      }
+    ]
+  }
+]
