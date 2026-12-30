@@ -1,0 +1,35 @@
+@import url('fonts/fonts.css');
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#171b21;--blue:#3655b9;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;font:16px/1.4 'DM Sans',sans-serif}
+article{position:relative;width:210mm;height:296.8mm;break-after:page;padding:32px 53px}
+article:last-child{break-after:auto}
+header,footer,.entry,.module{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer,small,b,figure{font:12px/1.4 var(--mono);letter-spacing:.015em}
+a,em,b{color:var(--blue);text-decoration:none}
+header{border-bottom:1px solid;padding-bottom:11px;margin-bottom:24px}
+footer{position:absolute;bottom:27px;left:53px;right:53px;border-top:1px solid;padding-top:10px}
+h1,h2,h3,blockquote{font:normal 65px/.99 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:48px;margin:20px 0}
+h3{font-size:27px;line-height:1.06}
+blockquote{font-size:32px;color:var(--blue);line-height:1.12;margin:22px 0}
+section{display:grid;grid-template-columns:25% 1fr;gap:24px;border-top:1px solid #bac1ca;padding:17px 0}
+.cover{display:grid;grid-template-columns:57% 40%;gap:3%;align-items:center}
+.cover h1{font-size:76px}
+.cover>div{position:relative}
+.orbit{position:absolute;width:100px;top:4px;right:48px}
+figure{margin:0;color:var(--blue)}
+img{width:100%;display:block;margin-bottom:7px}
+.move{background:#53667b}
+.pair,.strip,.quote,.diagram{display:flex;gap:22px;margin:16px 0 25px;align-items:center}
+.pair{justify-content:center}
+.pair img{max-height:304px;width:auto;max-width:328px;object-fit:contain}
+.entry,.module{border-top:1px solid #bac1ca;padding:10px 0}
+.entry span{flex:1;font:24px/1.1 var(--serif);color:#171b21}
+.entry small{color:#505860}
+.module{display:grid;grid-template-columns:27% 26% 1fr;padding:16px 0}
+.module small{color:var(--blue)}
+.strip,.quote{background:#eef2ff;padding:18px;color:var(--blue)}
+.strip>div{flex:1;font-size:18px}
+.quote{display:block;font-size:23px}
+.diagram svg{width:280px;font-size:18px}

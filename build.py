@@ -10,13 +10,12 @@ contact='<a href="https://www.linkedin.com/in/karina-keming-yang-37ar653/">Linke
 def page(title,desc,body,base=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>{e(title)} · Karina Keming Yang</title><meta name="description" content="{e(desc)}">
-<link rel="stylesheet" href="{base}assets/style.css"><script src="{base}assets/main.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="draft-note">Working draft · Selected projects in progress</div>
-<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a>
-<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#gallery">Gallery</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
+<link rel="icon" href="{base}assets/star.svg"><link rel="stylesheet" href="{base}assets/style.css"><script src="{base}assets/main.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="topline"></div><div class="container"><header class="nav"><a class="wordmark" href="{base}index.html" aria-label="Karina Yang home">K.</a><span class="draft-note">Working draft</span>
+<nav class="top-nav" aria-label="Main"><a href="{base}index.html#work">Work</a><a href="{base}index.html#about">About</a>{contact}</nav></header></div>
 <main id="main">{body}</main>
-<footer class="footer"><div class="container"><span class="eyebrow">Research × Design × Systems</span><div class="footer-head">Curiosity is<br><em>a practice.</em></div>
-<div class="footer-row micro"><span>© Karina Keming Yang</span>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
+<footer class="footer"><div class="container"><div class="footer-row micro"><span>© Karina Keming Yang</span>{contact}<a href="https://github.com/kyky436">GitHub ↗</a><a href="{base}index.html#work">Back to work ↑</a></div></div></footer></body></html>'''
 
 def pair(keys,base='../'):
     out=''
@@ -26,38 +25,81 @@ def pair(keys,base='../'):
         out+=f'<figure class="{key}"><a href="{e(url[0]) if url else path}"><img src="{path}" alt="{e(alt)}"></a><figcaption>{e(label)}</figcaption></figure>'
     return '<div class="pair plates">'+out+'</div>'
 
-archive='''<div class="experiment"><span class="eyebrow">Archive logic · Interactive walkthrough</span><h2>Should these records be linked?</h2>
-<p>01 / Move Together illustration</p><p>02 / T-shirt mockup</p>
-<details><summary>Review the suggested link</summary><p>The same pair of animals and crosswalk appear on both pieces. The second record shows an application of the first.</p>
-<button type="button" class="filter" id="review" aria-pressed="false">Accept link</button>
-<p role="status" id="link-state">Two source records · Link awaiting review</p></details>
-<small>Illustrative example using public work. Changes last only on this page.</small></div>'''
-threads='''<div class="experiment"><span class="eyebrow">Interaction sketch · Portfolio notes</span><h2>Choose a note</h2>
-<div class="thread">''' + ''.join(f'<button class="filter" aria-pressed="{str(i==0).lower()}" data-note="{i}">{label}</button>' for i,label in enumerate(['01 / Sticker','02 / Archive','03 / Alt text']))+'''</div>
-<div aria-live="polite"><p id="note">A creator’s name can travel with a sticker even when their legal identity stays private.</p></div>
-<button id="follow" class="quiet-link">Follow “describing an image” → 03</button></div>'''
+import sys
+private='--review' in sys.argv
+out=Path('../field-notes') if private else Path('.')
+
+def panel(label,body):
+    return f'<aside class="record"><span class="eyebrow">{e(label)}</span>{body}</aside>'
+
+def route(*steps):
+    return '<ol class="route">'+''.join(f'<li>{e(step)}</li>' for step in steps)+'</ol>'
+
+def link(key):
+    return f'<a class="explore" href="{key}.html">{e(projects[key]["name"])} →</a>'
+
+tree="""<figure class="tree"><svg viewBox="0 0 440 290" role="img" aria-labelledby="tree-name tree-desc">
+<title id="tree-name">Two meanings of a connection</title><desc id="tree-desc">Solid branches show two revisions and an abandoned alternative from a first draft. A dashed strand shows a possible influence from a course reading on draft three.</desc>
+<path fill="#3655b9" d="M36 249 Q75 166 166 160 Q260 155 357 73 Q275 156 166 168 Q83 173 48 253 Z M165 164 Q246 162 301 225 Q247 172 165 167 Z"/>
+<path stroke="#171b21" stroke-width="2" fill="none" stroke-dasharray="4 5" d="M82 50 C215 18 220 134 357 73"/>
+<g fill="#3655b9"><ellipse cx="42" cy="250" rx="10" ry="7"/><ellipse cx="166" cy="164" rx="9" ry="6"/><ellipse cx="357" cy="73" rx="7" ry="5"/><ellipse cx="301" cy="225" rx="6" ry="4"/></g>
+<circle cx="82" cy="50" r="5"/><text x="21" y="34">Course reading</text><text x="15" y="281">Draft 1</text><text x="127" y="144">Draft 2</text><text x="333" y="52">Draft 3</text><text x="250" y="254">Set aside</text></svg>
+<figcaption>Solid / version history<br>Dashed / possible influence</figcaption></figure>"""
+openings={
+'dcc':pair(['move','shirt']),
+'made-of-many':pair(['prototype','wordpress']),
+'critters':panel('Workshop plan · Illuminations',route('Pick an animal','Give it what it needs','Give it what it loves','Choose whether to share it')),
+'threadback':panel('Design diagram · Illustrative example',tree+'<small>Created for this case study from the proposed interaction model.</small>'),
+'archive':panel('Interface copy · Chinese original','<div lang="zh-Hans" class="writing">留下一点今天。<br>零碎一点，也没关系。</div><p>Leave a little of today here.<br>Fragments are welcome, too.</p><small>English rendering for this portfolio</small>'),
+'petr':panel('Research notebook · Question development',route('March / Names and reference','June / Campus sticker culture','November / Coding and interpretation','December / IRB submission')),
+'chnnd':panel('Chinese-Speaking Neurodivergent Community',route('An invitation in two languages','A poster on campus','A gathering on November 12')),
+'access-translated':panel('Proposed workshop · Independent project',route('Notice the situation','Describe the barrier','Explore an adjustment'))}
+if private:
+    openings['chnnd']='''<figure class="meetup"><a href="../assets/meetup.webp"><img src="../assets/meetup.webp" alt="Black-and-white Chinese-Speaking Neurodivergent Meetup flyer with outlined lettering, a bilingual explanation, RSVP code and checklist for November 12 at the Cross-Cultural Center."></a><figcaption>Private Canva preview · November 2026</figcaption></figure>'''
+    openings['threadback']='''<figure><a href="../assets/nov2.webp"><img src="../assets/nov2.webp" alt="Early Threadback desktop prototype with a dotted line linking a sequence of files."></a><figcaption>Mike Chen · Desktop prototype · 19 Nov 2026</figcaption></figure>'''
+def milestones(title,items):
+    return '<section class="sequence"><h2>'+e(title)+'</h2><div>'+''.join(f'<div class="step"><span class="eyebrow">{e(key)}</span><p>{e(value)}</p></div>' for key,value in items)+'</div></section>'
+def section(label,copy):
+    return f'<section><h2>{e(label)}</h2><div><p>{e(copy)}</p></div></section>'
+def exhibit(file,caption,alt):
+    return f'<figure class="exhibit"><a href="../assets/{file}"><img src="../assets/{file}" alt="{e(alt)}"></a><figcaption>{e(caption)}</figcaption></figure>'
 rows=''
 for i,(slug,p) in enumerate(projects.items(),1):
-    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">/{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
+    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
     first,last=p['heading'].split('|')
-    body=f'''<section class="case-hero {slug}"><div class="container"><a class="backlink" href="../index.html#work">← All work</a>
-    <h1>{first} <em>{last}</em></h1><span class="eyebrow">{e(p['name'])} / {e(p['role'])}</span>'''
-    if slug=='dcc':
-        body+=pair(['move','shirt'])
-    body+=f'''<p class="case-lede">{e(p['lead'])}</p><span class="micro">{e(p['status'])}</span></div></section><div class="container"><div class="case-body">'''
-    for j,(label,copy) in enumerate(p['sections']):
-        if j==1:
-            body+=dict(dcc=pair(['prototype','wordpress']),archive=archive,thredbook=threads).get(slug,'')
-        body+=f'<section><h2>{e(label)}</h2><div><p>{e(copy)}</p></div></section>'
-    for slot in p.get('slots',[]):
-        body+=f'<section class="reserved"><h2>{slot}</h2><div></div></section>'
-    body+='</div></div><div class="case-cta"><a href="../index.html#work">All projects ↗</a></div>'
-    Path(f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
-
-home=Path('home.template').read_text()+f'''<div class="project-list">{rows}</div></section>
-<section class="container section" id="gallery"><div class="section-head"><h2>Move <em>Together.</em></h2><a class="quiet-link" href="projects/dcc.html">DCC case study ↗</a></div>
-{pair(['move','shirt'],'')}</section>
-<section id="about" class="container section"><div class="section-head"><h2>Karina <em>Keming Yang</em></h2></div>
-<p class="hero-intro">I study cognitive sciences at UC Irvine. My projects range from designing a study of sticker culture to the design of a personal archive. I also write Instagram alt text and image descriptions with the DCC and CHNND teams.</p>
-<div class="hero-bottom">{contact}<a href="https://github.com/kyky436">GitHub ↗</a></div></section>'''
-Path('index.html').write_text(page('Research, Design & Systems','Karina Keming Yang’s design and research portfolio at UC Irvine.',home))
+    body=f'''<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><span>{i:02} / {len(projects):02}</span><a class="download" href="../pdf/{slug}.pdf" download>Project PDF ↓</a></div>
+    <section class="case-hero {slug}"><div><span class="eyebrow">{e(p['name'])} / {e(p['role'])}</span>
+    <h1>{e(first)} <em>{e(last)}</em></h1><p class="case-lede">{e(p['lead'])}</p><span class="micro">{e(p['status'])}</span></div>{openings[slug]}</section>
+    <div class="case-body">'''
+    for label,copy in p['sections']:
+        body+=section(label,copy)
+        if label=='Walk → Move':
+            body+='<div class="revision"><span class="eyebrow">Slogan revision</span><p><s>Walk</s> <em>Move</em> Together.</p></div>'
+        if label=='Posters and wayfinding' and private:
+            body+=exhibit('print-review.jpg','Private review only · Canva previews · Working drafts','Nine draft thumbnails. Four Nuggets of Advice designs, LGBTRC gem collage, DSC and DCC comparison chart, two-center map, Transfer Center pop-up and Coffee and Tea announcement.')
+        if label=='Choosing an entry point' and private:
+            body+=exhibit('petr-02.png','Private review · October 2026 proposal / 02','One name, several research problems. The question is how creators choose pseudonyms for themselves, not how they title stickers.')
+            body+=exhibit('petr-03.png','Private review · October 2026 proposal / 03','Methodological inspiration. A participant chooses a meaningful object. For petr, the creator’s pseudonym becomes the starting point of a semi-structured interview.')
+        if label=='19 Nov · The linear prototype' and private:
+            views=['Sign-in screen','Connect a folder','Linear thread of files','CSV preview','Markdown source inspection','Second file preview']
+            body+='<div class="micro">19 November 2026 / Mike Chen · Private prototype review</div><div class="screens">'+''.join(exhibit(f'nov{k}.webp',f'{k+1:02} / {v}',f'Threadback desktop prototype. {v}.') for k,v in enumerate(views))+'</div>'
+        if label=='23 Nov · A rope has limits':
+            body+=milestones('Three design questions',[('01 Nov','Where did I leave off?'),('17–23 Nov','How are these things connected?'),('17–22 Dec','How did this idea become what it is?')])
+            if private:
+                body+=panel('2.0 / Explanatory diagram · Not a product screen',tree)
+        if label=='A small control':
+            body+='<figure class="range"><div aria-hidden="true">────○══════○────</div><figcaption>Time selection sketch / Two endpoints on one line</figcaption></figure>'
+        if label=='One line in two languages':
+            body+='<blockquote>A casual space to connect and share experiences around neurodivergence <span lang="zh-Hans">(如孤独症[自闭症]/ADHD等)</span>.</blockquote>'
+        if label=='From wall to RSVP':
+            body+=milestones('Two different counts',[('Discovery · Early check','3 of 10 respondents mentioned a flyer.'),('First gathering · 12 Nov','19 RSVPs. 7 in-person attendees.')])
+    if slug=='archive':
+        body+='<h2 class="module-title">Inside the archive</h2><dl class="modules">'+''.join(f'<div><dt>{e(m)}</dt><dd class="micro">{e(status)}</dd><dd>{e(copy)}</dd></div>' for m,status,copy in p['modules'])+'</dl><blockquote>'+e(p['closing'])+'</blockquote>'
+    related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
+    body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
+    (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
+home=Path('home.template').read_text().format(move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
+<section id="about" class="container"><h2>About <em>me</em></h2><div><p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
+<p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>
+<a class="explore" href="pdf/Karina-Yang-Portfolio.pdf" download>Download the full portfolio ↓</a></div></section>'''
+(out/'index.html').write_text(page('Field Notes','Karina Keming Yang’s design portfolio at UC Irvine.',home))
