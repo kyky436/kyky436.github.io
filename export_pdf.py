@@ -82,13 +82,13 @@ for i,(slug,p) in enumerate(data.items()):
         for group in (gallery.groups[:-1] if slug=='dcc' else gallery.groups[-1:]):
             plates=title(group['title'])+gallery.wall(group['items'],url,True)
             if 'note' in group:
-                plates+=sections([('Reading from a distance',group['note'])])
+                plates+=sections([('Staff carousel' if group['items'][0]['key']=='staff' else 'Reading from a distance',group['note'])])
             sheet(slug,name,plates,label)
     ranges[slug]=(start,len(sheets))
 cover=f'''<div class="cover"><div><img class="orbit" src="assets/orbit.svg" alt=""><h1>Karina<br><em>Keming Yang</em></h1>
 <p>I design illustrations, websites and participatory art projects at UC Irvine. Studying cognitive sciences shapes the questions I bring to design, from how people recognize a name to how they remember an idea.</p></div>
 <figure><img class="move" src="assets/move.png" alt="{e(media["move"][2])}">Move Together / 2026</figure></div>
-<h2>Selected <em>work</em></h2>{toc}
+<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></small>
 <p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>'''
 sheets[0]=sheets[0].replace('<main>COVER</main>',f'<main>{cover}</main>')

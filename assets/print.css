@@ -41,6 +41,8 @@ img{width:100%;display:block;margin-bottom:7px}
 .wall .meetup img{height:748px;background:white}
 .wall:has(.pride){grid-template-columns:1fr;gap:18px}
 .wall:has(.pride) img{height:auto;background:white}
-.wall .gateway,.wall .staff:only-child{grid-column:1/-1}
+.wall .gateway{grid-column:1/-1}
 .wall .gateway img{height:auto}
-.wall .staff:only-child img{height:660px;background:white}
+.wall:has(.organization){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}
+.wall:has(.organization) img{height:324px}
+.wall:has(.staff) img{background:white}

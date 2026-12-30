@@ -58,8 +58,15 @@
         "title": "Meet the DCC team",
         "alt": "Torn paper and tape hold the fall staff carousel title against diagonal disability pride stripes.",
         "status": "Fall 2026"
+      },
+      {
+        "key": "karina",
+        "title": "Karina Keming Yang",
+        "status": "Graphic Design and Marketing Intern · Fall 2026",
+        "alt": "Karina’s staff introduction pairs an outdoor portrait with a raccoon and a travel note. She describes her love of collecting stamps and the freedom to be creative at DCC."
       }
-    ]
+    ],
+    "note": "I designed a cover and four individual staff introductions for the fall carousel. Here’s my page, with a raccoon and a note about collecting stamps from the places I visit."
   },
   {
     "title": "Nuggets of Advice",
@@ -87,6 +94,12 @@
         "title": "Time management",
         "alt": "A yellow kitchen timer with a red dial sits beside a carton of nuggets.",
         "status": "Working Draft"
+      },
+      {
+        "key": "organization",
+        "title": "A Recipe for Organization",
+        "status": "Working Draft",
+        "alt": "Nuggets on a plate and four dipping sauces sit between red checkerboard borders. The organization workshop asks, “What’s your perfect combo?”"
       }
     ]
   },

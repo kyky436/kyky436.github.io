@@ -3,14 +3,13 @@
 <span class="eyebrow">Field notes / Design portfolio</span>
 <h1 id="name"><img class="orbit" src="assets/orbit.svg" alt="">Karina<br><em>Keming Yang</em></h1>
 <p>I design illustrations, websites and participatory art projects at UC Irvine. Studying cognitive sciences shapes the questions I bring to design, from how people recognize a name to how they remember an idea.</p>
-<div class="actions"><a href="#work" class="explore">Browse projects ↓</a><a class="download" href="pdf/Karina-Yang-Portfolio.pdf" download>Portfolio PDF ↓</a></div>
+<div class="actions"><a href="#work" class="explore">Browse projects ↓</a><a class="download" href="pdf/Karina-Yang-Portfolio.pdf" download>Portfolio PDF ↓</a><a class="explore" href="pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></div>
 </div>
 <figure id="gallery"><a href="projects/dcc.html">
 <div class="filebar"><span>move-together.png</span><i aria-hidden="true"></i><span>01 / 08</span></div>
 <img width="1168" height="1346" src="assets/move.png" alt="{move_alt}">
 </a><figcaption><span>Move Together</span><span>Illustration / 2026 ↗</span></figcaption></figure>
 </section>
-{posters}
 <section class="container" id="work">
 <div class="workhead"><h2>Selected <em>work</em></h2>
 <div class="filters" hidden role="group" aria-label="Filter projects">

@@ -19,4 +19,4 @@ def collection():
     return '<div id="prints">'+''.join('<h3>'+e(g['title'])+'</h3>'+wall(g['items'])+('<p class="display-note">'+e(g['note'])+'</p>' if 'note' in g else '') for g in groups[:-1])+'</div>'
 
 def highlights():
-    return '''<section class="container" id="posters"><h2>Poster <em>wall</em></h2>'''+wall([works[k] for k in ('gateway','meetup','pride','wellness','womxn','paws')],'')+'''<div class="actions"><a class="explore" href="projects/dcc.html#prints">All DCC designs →</a><a class="explore" href="projects/chnnd.html">CHNND meetup →</a></div></section>'''
+    return '''<section class="container" id="posters"><h2>Poster <em>wall</em></h2>'''+wall([works[k] for k in ('gateway','meetup','womxn','paws')],'')+'''<div class="actions"><a class="explore" href="projects/dcc.html#prints">All DCC designs →</a><a class="explore" href="projects/chnnd.html">CHNND meetup →</a></div></section>'''

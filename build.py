@@ -99,7 +99,8 @@ for i,(slug,p) in enumerate(projects.items(),1):
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
     body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
-home=Path('home.template').read_text().format(posters=gallery.highlights(),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
+home=Path('home.template').read_text().format(move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
+{gallery.highlights()}
 <section id="about" class="container"><h2>About <em>me</em></h2><div><p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>
 <a class="explore" href="pdf/Karina-Yang-Portfolio.pdf" download>Download the full portfolio ↓</a></div></section>'''
