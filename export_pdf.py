@@ -53,7 +53,9 @@ def gallery_row(keys,caption):
     return f'<figure class="row"><div>{images}</div><figcaption>{e(caption)}</figcaption></figure>'
 
 def sample():
-    return f'<figure class="row"><a href="{url}assets/archive-study.html"><img src="assets/archive-study.png" alt="Fictional journal records displayed beside a calendar.">Try the interactive design study · Synthetic data</a></figure>'
+    return f'<figure class="row"><a href="{url}projects/archive.html#months"><img src="assets/archive-months.png" style="max-height:260px;object-fit:contain" alt="Monthly archive totals">Local build · 2,030 records in 2026 across sources. November peaked at 432.</a></figure>'
+def days():
+    return f'<figure class="row"><a href="{url}projects/archive.html#days"><img src="assets/archive-days.png" style="max-height:195px;object-fit:contain" alt="Calendar heatmap">343 active days in 2026 · Only date totals were loaded into this view.</a></figure>'
 
 def tree():
     html=Path('projects/threadback.html').read_text()
@@ -74,7 +76,7 @@ def mail():
 
 bookmarks=[('Threadback',2),('Made of Many',5),('Raccoon Archives',7),('Naming Under Pseudonymity',9),('CHNND',10),('DCC Visual Identity',11),('Research & contact',12)]
 contents=''.join(f'<a class="entry" href="#p{n}">{n:02}　{e(label)}</a>' for label,n in bookmarks)
-sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected</p><p>Seeking Summer 2027 internships in product design, UX research and UX engineering.</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
+sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p><p>Seeking Summer 2027 internships in product design, UX research and UX engineering.</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
 k='threadback'
 chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Three questions that changed the product',['01 Nov　Where did I leave off?','17 Nov　How are these things connected?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
 chapter(k,'When a line needs to branch',tree()+excerpts(k,4,5)+pull('A comparison shows what disappeared. An adviser’s comment might explain why.'))
@@ -84,7 +86,7 @@ chapter(k,'Made of Many','<small>Interaction design and WordPress development ·
 chapter(k,'From prototype to production',gallery_row(['wordpress'],'Published campus site · WordPress and the Frost Child theme')+excerpts(k,4,5,6)+f'<p><a href="{media["wordpress"][3]}">Visit the campus website</a></p>')
 k='archive'
 chapter(k,'Raccoon Archives','<small>Product design and information architecture · Private application</small>'+pull(data[k]['lead'])+excerpts(k,1,2)+sample()+excerpts(k,4))
-chapter(k,'Keeping every source',excerpts(k,5,3,6)+sections([('Engineering collaboration',data[k]['tools'])])+pull(data[k]['closing']))
+chapter(k,'Keeping every source',excerpts(k,5,3,6)+days()+sections([('Engineering collaboration',data[k]['tools'])])+pull(data[k]['closing']))
 k='petr'
 chapter(k,'Naming Under Pseudonymity','<small>Qualitative research · IRB application submitted December 27, 2026</small>'+pull(data[k]['lead'])+excerpts(k,2,4)+fixture('Coding framework',['Username　Record the spelling of the handle.','Display name　Check how the creator labels the account.','Bio　Look for explicit evidence of shared authorship.'])+excerpts(k,6))
 k='chnnd'
@@ -107,7 +109,7 @@ for i,(slug,p) in enumerate(data.items()):
       'dcc':gallery_row(['move','shirt'],'Original illustration and T-shirt mockup'),
       'made-of-many':gallery_row(['prototype','wordpress'],'Interactive prototype and published WordPress site'),
       'critters':strip(['Choose an animal','Add what it needs','Add what it loves','Keep it or share']),
-      'archive':'<div class="quote" lang="zh-Hans">留下一点今天。零碎一点，也没关系。<br><small>Leave a little of today here. Fragments are welcome, too.</small></div>',
+      'archive':days(),
       'threadback':strip(['Where did I leave off?','How are these things connected?','How did this idea become what it is?']),
       'petr':strip(['March / Names and reference','June / Sticker culture','November / Corpus design','December / IRB submission']),
       'chnnd':strip(['An invitation in two languages','A poster on campus','The first meetup']),

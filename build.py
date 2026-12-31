@@ -61,7 +61,7 @@ openings={
 'made-of-many':pair(['prototype','wordpress']),
 'critters':panel('Workshop plan · Illuminations',route('Pick an animal','Give it what it needs','Give it what it loves','Choose whether to share it')),
 'threadback':panel('Design diagram · Illustrative example',tree+'<small>Created for this case study from the proposed interaction model.</small>'),
-'archive':panel('Interface copy · Chinese original','<div lang="zh-Hans" class="writing">留下一点今天。<br>零碎一点，也没关系。</div><p>Leave a little of today here.<br>Fragments are welcome, too.</p><small>English rendering for this portfolio</small>'),
+'archive':'<figure class="exhibit" id="months"><a href="../assets/archive-months.png"><img src="../assets/archive-months.png" alt="Monthly record counts for 2026. November peaks at 432."></a><figcaption>Raccoon Archives · Local build using real date totals. I saved 2,030 records across sources in 2026. November was the busiest month, with 432 records. Dragging either end of the range narrows the view.</figcaption></figure>',
 'petr':panel('Research notebook · Question development',route('March / Names and reference','June / Campus sticker culture','November / Coding and interpretation','December / IRB submission')),
 'chnnd':panel('Chinese-Speaking Neurodivergent Community',route('An invitation in two languages','A poster on campus','A gathering on November 12')),
 'access-translated':panel('Proposed workshop · Independent project',route('Notice the situation','Describe the barrier','Explore an adjustment'))}
@@ -126,7 +126,7 @@ journey+='<div class="case-cta">'+link('petr')+' · '+contact+'</div></div></div
 home=Path('home.template').read_text().format(intro=e(research['intro']),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
 <section id="about" class="container"><h2>About <em>me</em></h2><div><p>I study cognitive sciences and minor in philosophy at UC Irvine. I expect to graduate in March 2028. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
 <p>As a UROP Fellow, I study speech and rhythm. I’m also developing an independent project on how Petr creators choose their names.</p>
-<p class="micro">DegreeWorks · Dec 9, 2026 · Overall GPA 3.896 · Major 3.911 · Upper division 3.940</p><a class="explore" href="projects/research.html">Research journey →</a><br>
+<p class="micro">GPA 3.883 / 4.000</p><a class="explore" href="projects/research.html">Research journey →</a><br>
 <a class="explore" href="pdf/Karina-Yang-Product-Design-Portfolio.pdf" download>Download the 12-page portfolio ↓</a></div></section>'''
 home+=gallery.highlights()
 (out/'index.html').write_text(page('Field Notes','Karina Keming Yang’s design portfolio at UC Irvine.',home))
