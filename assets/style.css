@@ -265,3 +265,10 @@ a>span[aria-hidden]{margin-inline:.15em}
 #posters{padding-bottom:40px}
 .project-type{overflow-wrap:anywhere}
 @media(max-width:700px){.facts{grid-template-columns:1fr 1fr;font-size:14px;gap:16px}.review{font-size:14px}.measures{grid-template-columns:1fr}#posters .wall{display:grid;grid-template-columns:1fr 1fr}#posters .wall .gateway{grid-column:1/-1}}
+.proof{display:block;width:100%;max-width:168px;aspect-ratio:1.6;margin-bottom:10px;border:1px solid #cad0da}
+.exhibit img[src*="critters-"]{clip-path:inset(0 0 10%);margin-bottom:-5%}
+@media(max-width:860px){
+ .project:has(.proof) .project-type{display:block;grid-row:2;grid-column:2;font-size:0;line-height:0}
+ .project .proof{width:124px;margin:6px 0 0}
+ .project:has(.proof) .project-arrow{grid-row:1;grid-column:3}
+}

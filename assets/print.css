@@ -6,7 +6,7 @@ article{position:relative;width:210mm;height:296.8mm;break-after:page;padding:32
 article:last-child{break-after:auto}
 header,footer,.entry,.module{display:flex;align-items:center;justify-content:space-between;gap:14px}
 header,footer,small,b,figure{font:12px/1.4 var(--mono);letter-spacing:.015em}
-a,em,b{color:var(--blue);text-decoration:none}
+a,.italic,b{color:var(--blue);text-decoration:none}
 header{border-bottom:1px solid;padding-bottom:11px;margin-bottom:24px}
 footer{position:absolute;bottom:27px;left:53px;right:53px;border-top:1px solid;padding-top:10px}
 h1,h2,h3,blockquote{font:normal 65px/.99 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
@@ -69,7 +69,7 @@ header a:before{content:'';width:17px;height:12px;background:var(--blue);clip-pa
 header span{padding-bottom:6px;display:flex;align-items:center;gap:12px;color:var(--blue);font-size:15px}
 header span:before,.entry:after{content:'';display:block;width:16px;height:16px;background:url(star.svg) center/contain no-repeat}
 h1,h2{font-size:76px;line-height:1.01;margin:0 0 18px;text-wrap:balance}
-em{font-style:italic}
+.italic{font-style:italic}
 main>small{color:#41516a}
 body{font:17px/1.45 'DM Sans',sans-serif}
 section{padding:15px 0;border-color:#aab4c8}
@@ -86,7 +86,7 @@ main>p>a{border-bottom:1px solid;padding-bottom:2px}
 .row>a img{margin-inline:auto}
 .diagram svg{width:545px}
 #p1 h1{font:400 112px/.94 'DM Sans';letter-spacing:-.085em;position:static;background:url(orbit.svg) 298px 0 / 165px 94px no-repeat;margin:46px 0 26px}
-#p1 h1 em{display:block;font:italic 117px/.99 var(--serif);letter-spacing:-.045em}
+#p1 h1 .italic{display:block;font:italic 117px/.99 var(--serif);letter-spacing:-.045em}
 #p1 blockquote{font:22px/1.36 'DM Sans';color:#171b21;max-width:630px;letter-spacing:-.025em}
 #p1 main>p{font:13px/1.5 var(--mono)}
 #p1 main>p a{display:inline-block;padding:6px 9px;border:1px solid;box-shadow:3px 3px; margin:3px 0}
@@ -106,3 +106,9 @@ main>p>a{border-bottom:1px solid;padding-bottom:2px}
 #p12 section{padding:11px 0}
 h1,h2,h3,blockquote,.fixture p,.strip>div{word-spacing:.065em}
 h3,blockquote{letter-spacing:0}
+.walk img{max-height:314px;object-fit:contain}
+.walk a{text-decoration:underline;text-underline-offset:3px}
+.path{font:14px/1.6 var(--mono);border-block:1px solid #bbc4d8;padding:10px 0}
+.slides img{clip-path:inset(0 0 10%);margin-bottom:-30px}
+#p11 .row img:not(:only-child){max-height:204px}
+#p11 .row img:nth-last-child(3),#p11 .row img:nth-last-child(3)~img{max-height:245px}

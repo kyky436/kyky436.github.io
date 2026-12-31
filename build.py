@@ -14,8 +14,9 @@ import re
 def page(*args):
     html=render_page(*args)
     path=next((f'projects/{k}.html' for k,p in projects.items() if p['name']==args[0]),'projects/research.html' if args[0]=='Research Journey' else '')
+    social=Path(path).stem or 'home'
     canonical='https://kyky436.github.io/'+path
-    html=html.replace('</head>',f'<link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{e(args[0])} · Karina Keming Yang"><meta property="og:description" content="{e(args[1])}"><meta property="og:image" content="https://kyky436.github.io/assets/move.png"><meta property="og:image:alt" content="{e(media["move"][2])}"><meta name="twitter:card" content="summary_large_image"></head>')
+    html=html.replace('</head>',f'<link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{e(args[0])} · Karina Keming Yang"><meta property="og:description" content="{e(args[1])}"><meta property="og:image" content="https://kyky436.github.io/assets/social/{social}.png"><meta property="og:image:alt" content="{e(args[0])} · Field Notes by Karina Keming Yang"><meta name="twitter:card" content="summary_large_image"></head>')
     return re.sub(r'(?<!aria-hidden="true">)([↗↓↑→←])',r'<span aria-hidden="true">\1</span>',html)
 
 def render_page(title,desc,body,base=''):
@@ -76,7 +77,8 @@ def exhibit(file,caption,alt):
     return f'<figure class="exhibit"><a href="../assets/{file}"><img src="../assets/{file}" alt="{e(alt)}"></a><figcaption>{e(caption)}</figcaption></figure>'
 rows=''
 for i,(slug,p) in enumerate(projects.items(),1):
-    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><span class="stage">{e(p['stage'])}</span><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
+    thumb=f'<img class="proof" alt="" src="assets/social/{slug}-thumb.png">' if i<=3 else ''
+    rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><span class="stage">{e(p['stage'])}</span><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{thumb}{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
     first,last=p['heading'].split('|')
     body=f'''<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><span>{i:02} / {len(projects):02}</span><a class="download" href="../pdf/{slug}.pdf" download>Project PDF ↓</a></div>
     {exhibits.metadata(slug,p,media)}<section class="case-hero {slug}"><div>
