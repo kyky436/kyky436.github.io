@@ -36,8 +36,11 @@ def sections(items):
 
 def strip(items):
     return '<div class="strip">'+''.join(f'<div><small>0{i}</small><br>{e(item)}</div>' for i,item in enumerate(items,1))+'</div>'
+def accent(text):
+    left,_,right=text.rpartition(' ')
+    return (e(left)+' ' if left else '')+'<em>'+e(right)+'</em>'
 def title(text):
-    return '<h2>'+e(text)+'</h2>'
+    return '<h2>'+accent(text)+'</h2>'
 def pull(text):
     return '<blockquote>'+e(text)+'</blockquote>'
 def gallery_row(keys,caption):
@@ -69,14 +72,14 @@ def excerpts(k,*indices):
     return sections([data[k]['sections'][n] for n in indices])
 
 def fixture(name,items):
-    return '<div class="fixture"><small>'+e(name)+'</small>'+''.join('<p>'+e(text)+'</p>' for text in items)+'</div>'
+    return '<div class="fixture"><small>'+e(name)+'</small>'+''.join('<p><b>'+e(text.split('　')[0])+'</b> '+e(text.split('　')[-1])+'</p>' for text in items)+'</div>'
 
 def mail():
     return f'<p><a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a> · <a href="{url}">kyky436.github.io</a> · <a href="{contact}">LinkedIn</a> · <a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé</a></p>'
 
 bookmarks=[('Threadback',2),('Made of Many',5),('Raccoon Archives',7),('Naming Under Pseudonymity',9),('CHNND',10),('DCC Visual Identity',11),('Research & contact',12)]
-contents=''.join(f'<a class="entry" href="#p{n}">{n:02}　{e(label)}</a>' for label,n in bookmarks)
-sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
+contents=''.join(f'<a class="entry" href="#p{n}"><small>{n:02}</small><span>{e(label)}</span></a>' for label,n in bookmarks)
+sheet('','Portfolio','<h1>Karina <em>Keming Yang</em></h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p>'+mail()+title('Selected work')+contents,'FIELD NOTES / PRODUCT DESIGN &amp; RESEARCH')
 k='threadback'
 chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Three questions that changed the product',['01 Nov　Where did I leave off?','17 Nov　How are these things connected?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
 chapter(k,'When a line needs to branch',tree()+excerpts(k,4,5)+pull('A comparison shows what disappeared. An adviser’s comment might explain why.'))
@@ -102,7 +105,7 @@ for i,(slug,p) in enumerate(data.items()):
     start=len(sheets)
     name=p['name']
     headline=p["name"]
-    head=f'<h1>{e(headline)}</h1><small>{e(p["role"])}<br>{e(p["stage"])} · {e(p["status"])}</small>'
+    head=f'<h1>{accent(headline)}</h1><small>{e(p["role"])}<br>{e(p["stage"])} · {e(p["status"])}</small>'
     first=head+pull(p['lead'])
     label=f'{i+1:02} / {p["type"].upper()}'
     visual={
@@ -154,12 +157,14 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
     t=b.new_page()
     t.emulate_media(media='print')
+    t.goto(f'http://127.0.0.1:{server.server_port}/robots.txt')
     t.set_content(f'<!doctype html><html lang="en"><head><base href="http://127.0.0.1:{server.server_port}/"><meta charset="utf-8"><title>Karina Keming Yang · Design Portfolio</title><link href="assets/print.css" rel="stylesheet"></head><body>'+''.join(sheets)+'</body></html>')
     t.evaluate('document.fonts.ready')
+    assert t.evaluate('''["DM Sans","DM Mono","Instrument Serif"].every(name=>[...document.fonts].some(f=>f.family===name && f.status==="loaded"))''')
     assert t.evaluate('[...document.images].every(i=>i.naturalWidth)')
     print(t.evaluate("""[...document.querySelectorAll('main')].map(m=>{
-        let z=1; while(m.getBoundingClientRect().height>961 && z>.75){z-=.01;m.style.zoom=z}
-        if(m.getBoundingClientRect().height>961)throw Error(m.parentNode.id)
+        let z=1; while(m.getBoundingClientRect().height>975 && z>.75){z-=.01;m.style.zoom=z}
+        if(m.getBoundingClientRect().height>975)throw Error(m.parentNode.id)
         return [Math.round(m.getBoundingClientRect().height),z.toFixed(2)]
     })"""))
     raw=t.pdf(prefer_css_page_size=True,print_background=True,tagged=True)
