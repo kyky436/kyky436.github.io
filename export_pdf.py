@@ -76,7 +76,7 @@ def mail():
 
 bookmarks=[('Threadback',2),('Made of Many',5),('Raccoon Archives',7),('Naming Under Pseudonymity',9),('CHNND',10),('DCC Visual Identity',11),('Research & contact',12)]
 contents=''.join(f'<a class="entry" href="#p{n}">{n:02}　{e(label)}</a>' for label,n in bookmarks)
-sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p><p>Seeking Summer 2027 internships in product design, UX research and UX engineering.</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
+sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
 k='threadback'
 chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Three questions that changed the product',['01 Nov　Where did I leave off?','17 Nov　How are these things connected?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
 chapter(k,'When a line needs to branch',tree()+excerpts(k,4,5)+pull('A comparison shows what disappeared. An adviser’s comment might explain why.'))
