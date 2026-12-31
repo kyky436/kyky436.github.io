@@ -1,8 +1,284 @@
 {
+  "threadback": {
+    "name": "Threadback",
+    "type": "AI Product Design",
+    "tags": "product",
+    "heading": "Threadback|Following an idea",
+    "role": "Co-founder · Product concept, design research & information architecture",
+    "status": "October–December 2026 · Exploratory prototypes",
+    "summary": "A 131-file research workspace, a linear prototype and a proposal for following an idea across revisions.",
+    "lead": "A suggested connection should stay visibly unconfirmed until someone checks it. How can a researcher follow an idea back to the decision that changed it?",
+    "sections": [
+      [
+        "01 Nov · Resuming work",
+        "Returning to a research project after two weeks, I could find the proposal but still have to reconstruct a meeting, a reading list and the next decision. I proposed a Resume Brief for students and researchers. It would bring together what I had read, what I had decided and where to start again."
+      ],
+      [
+        "A crowded category",
+        "Mike Chen shared a competitive review. I looked at what I still needed after gathering sources in NotebookLM or connecting notes in Obsidian. A link between two files didn’t tell me which one came first or why I had returned to an earlier argument. That became my design question."
+      ],
+      [
+        "10–12 Nov · A test workspace",
+        "I prepared a 131-file workspace with sensitive text replaced by short descriptions. I recorded file roles and version relationships in a separate manifest. In a planned evaluation, I would time how long it takes to find the current draft and ask users to explain their choice before showing them the manifest."
+      ],
+      [
+        "19 Nov · The linear prototype",
+        "Mike developed the early technical prototypes and investigated document processing, summaries and cost. His desktop build let us follow a thread from a connected folder to a file preview and its source. It made opening a file tangible. I still couldn’t see how two competing drafts could share a parent."
+      ],
+      [
+        "23 Nov · A rope has limits",
+        "I had imagined a rope with knots marking decisions. But an older proposal might be restored after a newer one was rejected. A single line gives every draft a place in time while hiding this return. I proposed a tree for descent and a fishing net for influences that cross between projects."
+      ],
+      [
+        "17 Dec · What a link means",
+        "A text comparison can establish that a paragraph vanished. Only a source such as an adviser’s comment might explain why. I wanted each node to open a readable source, with revisions and supporting evidence close by. A suggested connection should stay visibly unconfirmed until someone checks it."
+      ],
+      [
+        "22 Dec · My atlas experiment",
+        "I made a private HTML map by hand, connecting DCC work, an art workshop, a scholarship proposal and ideas from coursework. When Mike asked what a graph would actually help someone do, I came back to three tasks. Recall a project, notice how it changed and reflect on patterns in my own thinking."
+      ],
+      [
+        "2.0 · Design direction",
+        "The proposed zoom moves from a global map into a project’s branches and then into an individual source. Each level reveals different information. Automatic semantic links, explanations of conceptual changes and cross-platform integration remain open problems. The next evaluation would ask whether a reader can trace a decision and distinguish evidence from a plausible guess."
+      ]
+    ],
+    "stage": "Prototype",
+    "tools": "I designed the relationship model and built a manual semantic map. Mike Chen prototyped file browsing and AI summaries. I specified that each proposed link needs a source and a human review step.",
+    "date": "Oct–Dec 2026",
+    "team": "Mike Chen · technical prototyping",
+    "stack": "HTML, semantic maps, test corpus"
+  },
+  "made-of-many": {
+    "name": "Made of Many",
+    "type": "Design Engineering",
+    "tags": "engineering product",
+    "heading": "Made of|Many.",
+    "role": "Concept, interaction direction & WordPress development",
+    "status": "2026 · AI-assisted prototype and institutional implementation",
+    "summary": "A logo to play with, controls for sensory choice and a second build for UCI’s publishing tools.",
+    "lead": "What if visitors could take the DCC mark apart with a fingertip and let it settle back together?",
+    "sections": [
+      [
+        "Collective identity",
+        "On the bulletin board, different textures could belong to a single composition. On screen I wanted the differences to show up in behavior. In the HTML and Canvas prototype, particles vary in size, color and response while holding the silhouette of the center’s mark."
+      ],
+      [
+        "Logo as Fidget Object",
+        "As the pointer moves through the mark, nearby particles drift away and spring back at different rates. I directed the interaction and used AI-assisted coding, including Codex, to explore how the mark could feel like a small fidget object."
+      ],
+      [
+        "Motion with consent",
+        "The prototype offers motion, density and palette controls and a description of the welcome banner. It saves preferences in localStorage. Some interactions respect prefers-reduced-motion. Testing the full particle effect against that setting is a next step."
+      ],
+      [
+        "Where should I go?",
+        "The prototype introduces the center, programs, resources and staff. A comparison explains the distinction between disability culture and disability services. The search field matches sections and directs visitors to related pages using local rules."
+      ],
+      [
+        "Working in WordPress",
+        "UCI’s managed WordPress environment couldn’t host my static prototype directly. I learned the block editor and rebuilt the site with the Frost Child theme. The homepage compares the Disability Services Center and the Disability Cultural Center, giving students a way to decide which center to visit. The particle interaction stayed in the prototype."
+      ],
+      [
+        "Handoff and review",
+        "I worked with campus IT to retain the university header and footer during migration. On mobile I spotted overlapping headings on the About page and a phone number that didn’t work as one link. I documented both with screenshots and followed up with IT, who confirmed the fixes."
+      ],
+      [
+        "What survived implementation",
+        "I coordinated with UCI OIT, Student Affairs IT and CampusPress on the move from development to production. A site future staff could edit mattered more than preserving every interaction. The two screenshots show separate builds."
+      ]
+    ],
+    "stage": "Live site + prototype",
+    "tools": "I directed the interaction and rebuilt the site in WordPress. Codex assisted with prototype code.",
+    "date": "2026",
+    "team": "UCI DCC, OIT, Student Affairs IT, CampusPress",
+    "stack": "HTML, JavaScript, WordPress"
+  },
+  "archive": {
+    "name": "Raccoon Archives",
+    "type": "Information Architecture",
+    "tags": "product engineering research",
+    "heading": "Raccoon|Archives",
+    "role": "Product design & information architecture",
+    "status": "Private digital archive · Autobiographical research · December 2026",
+    "summary": "A private digital archive for autobiographical research. I can follow a decision back to the sentence I wrote when I was still weighing my options.",
+    "lead": "I built a private archive because I kept losing the distance between what I wrote, what I later remembered, and what a machine thought I meant.",
+    "sections": [
+      [
+        "Three versions of a sentence",
+        "A note might begin on my phone, reappear in a post, and eventually become part of a longer journal. Searching could bring back three versions. It could not tell me which words I had actually written at the time."
+      ],
+      [
+        "Whose words?",
+        "I built Raccoon Archives to search journals, conversations, posts and notes in Chinese and English. The earliest record I’ve found dates to June 15, 2018. I label my own words, other speakers, quotations and AI summaries separately. Each edited entry links to its source."
+      ],
+      [
+        "A day at a time",
+        "I cut the extra dashboard pages and kept a calendar on the Timeline. I can pick a day and read it. “On this day” brings back entries I’ve forgotten to look for. To compare periods, I gave the date range two movable endpoints."
+      ],
+      [
+        "28 Dec · A private corpus",
+        "From 5,309 deduplicated index entries, I selected 749 records for a private research collection. A local tool filters by date, source and topic, then divides the material into volumes with a shared contents page for reading across AI models."
+      ],
+      [
+        "One sentence, several uses",
+        "When did I first consider changing my graduation date? I can open a passage in Thought Evolution, return to the original journal, select one sentence and attach it to a branch of the decision tree. Later I can read it in context, alongside the options I set aside."
+      ],
+      [
+        "Raccoon Research Institute",
+        "The five research tools share a source reader. A paragraph copied into two places on the same day appears once in the research view. Both sources remain available. I can check which version I cited, correct an attribution or record a different interpretation without changing the original."
+      ],
+      [
+        "Local verification",
+        "On December 11, the archive held 4,501 records spanning 961 dates and 1,306,191 characters. I used server-side pagination and incremental queues, tested search with 100,000 synthetic documents and verified backup recovery above 64 MiB. By December 28, 331 automated tests passed, including checks on access boundaries and citations."
+      ],
+      [
+        "Next steps",
+        "My proposed architecture separates preservation, shared records, research, curation and AI access. I’m still working toward a shared identifier for each event, fuller version histories for projects and decisions, and a way to undo an event merge."
+      ]
+    ],
+    "modules": [
+      [
+        "Life Chronicle",
+        "Reading",
+        "Move from a day to a yearly overview or an offline yearbook."
+      ],
+      [
+        "Thought Evolution",
+        "Interpretation",
+        "Read earlier and later accounts of the same question side by side."
+      ],
+      [
+        "Decision Archaeology",
+        "Choices",
+        "Keep alternatives, constraints and outcomes on a branching timeline."
+      ]
+    ],
+    "closing": "I want to be able to read an old sentence, disagree with the person who wrote it, and still find every word exactly where I left it.",
+    "request": "For a walkthrough of the latest interface and features,",
+    "stage": "Private application",
+    "tools": "I defined authorship rules, chose a calendar over a dashboard and set recovery requirements. I used Codex for indexing, search, incremental queues and test implementation.",
+    "date": "Nov–Dec 2026",
+    "team": "Independent project",
+    "stack": "Local search, incremental indexing, Codex"
+  },
+  "petr": {
+    "name": "Naming Under Pseudonymity",
+    "type": "Qualitative Research",
+    "tags": "research",
+    "heading": "Naming Under|Pseudonymity",
+    "role": "Undergraduate researcher · March–December 2026",
+    "status": "IRB application submitted · 27 December 2026",
+    "summary": "How do a chosen name and a familiar costume help people recognize a Petr creator across sticker drops?",
+    "lead": "Can a creator build a reputation in a community while keeping their legal name private?",
+    "sections": [
+      [
+        "Two names",
+        "In March, I wrote “Naming the Facets of the Self: From Semantics to Pragmatics.” Keming and Karina refer to the same person. Yet which name someone uses can say something about where we met. In June, a playful creator name brought that question to UCI’s sticker community."
+      ],
+      [
+        "From names to conventions",
+        "I began noticing how people named themselves across platforms. At UC Irvine, petr creators give away stickers under individual or shared accounts. I became interested in the names creators choose for themselves, how they learn naming conventions and what makes a name recognizable."
+      ],
+      [
+        "A change in terms",
+        "My adviser, Professor Tom Boellstorff, helped me separate anonymity from pseudonymity. A creator can return to each drop in a familiar costume and under the same name. I’m asking how people learn to recognize that public persona, or “petrsona,” across encounters."
+      ],
+      [
+        "Choosing an entry point",
+        "A study that invited participants to choose photographs gave me a methodological starting point. What if a creator selected a name or an earlier sticker and used it to tell the story of a decision? That choice gives the creator a say in where the conversation begins."
+      ],
+      [
+        "18 Nov · Coding structure",
+        "On November 18, 2026, I coded 327 username forms across 46 fields. The unit is a spelling of a handle. A shared account may represent several creators, and one creator may use several handles."
+      ],
+      [
+        "Research design",
+        "I developed a study question and drafted participant information and consent materials. The plan invites adult creators who have contributed to individual or shared UCI petr accounts. A private interview would usually take 20–45 minutes, online or on campus."
+      ],
+      [
+        "Credit and consent",
+        "A creator might want credit under a stage name. I would ask separately about attribution, discussing a sticker, and permission to photograph or reproduce it. A searchable handle can lead back to a person."
+      ],
+      [
+        "27 Dec · IRB submission",
+        "I submitted the IRB application on December 27. The interview plan keeps public observations separate from material shared with consent."
+      ]
+    ],
+    "request": "For the full study and its latest updates,",
+    "slides": [
+      [
+        "Two names",
+        "petr-title.png",
+        "01 · The question concerns the creator’s name, distinct from the title of a sticker.",
+        "Pseudonyms and Recognition. Naming Practices in UCI’s Petr Creator Community, by Karina Keming Yang. A photograph shows illustrated campus stickers."
+      ],
+      [
+        "From names to conventions",
+        "petr-names.png",
+        "05 · I separate an observed form, a possible reference and my invented example. The creator’s intent remains unconfirmed.",
+        "I read My Petr Romance as a possible reference to My Chemical Romance. The creator has not confirmed it. I imagined The Petr Network after The Social Network. When do other creators’ names become resources for a new naming choice?"
+      ]
+    ],
+    "stage": "IRB submitted",
+    "tools": "I designed the coding categories and reviewed interpretations. Codex assisted with collecting and checking public names.",
+    "date": "Mar–Dec 2026",
+    "team": "Advisor · Tom Boellstorff",
+    "stack": "46-field coding worksheet, interview guide"
+  },
+  "chnnd": {
+    "name": "CHNND",
+    "type": "Accessible Communication",
+    "tags": "visual research",
+    "heading": "Making room|for a community",
+    "role": "Founding organizer · Project lead & visual designer",
+    "status": "UC Irvine · October–November 2026",
+    "summary": "A bilingual invitation, a poster that travels across campus and the first Chinese-speaking neurodivergent meetup.",
+    "lead": "How do you invite someone into a community when the word on the poster may be unfamiliar?",
+    "sections": [
+      [
+        "Designing the invitation",
+        "I started CHNND, the Chinese-Speaking Neurodivergent Community, with co-organizer Yanjun Chen, who led graduate student outreach. The DCC provided institutional support. I planned and hosted the meetup and designed the campaign. People could join without a diagnosis, including allies."
+      ],
+      [
+        "Why a zebra?",
+        "I was exploring animal mascots when I decided to print in black and white to keep costs down. That brought me back to a suggestion Professor Cherlyn Ng made while I was preparing my Illuminations art project. She told me about the zebra as a symbol for people with rare conditions and the old medical saying, “when you hear hoofs, you think of horses, not zebras.”"
+      ],
+      [
+        "A zebra thinking about pizza",
+        "The stripes would come through on a photocopier. The pizza in the thought bubble gave people a glimpse of the evening. In Canva, I set CHINESE-SPEAKING and MEETUP in solid letters and outlined NEURODIVERGENT between them."
+      ],
+      [
+        "One line in two languages",
+        "Repeating the audience in the body copy cost space. I used that line to explain neurodivergence with familiar examples. Including both 孤独症 and 自闭症 made room for different Chinese vocabularies for autism."
+      ],
+      [
+        "From wall to RSVP",
+        "I posted about 32 flyers with a registration QR code. Three of the first ten respondents mentioned a campus flyer. Separate links for print and Instagram would make the next comparison clearer."
+      ],
+      [
+        "A poster that travels",
+        "I photographed the flyer in 30 campus locations, directed the pacing and wrote bilingual captions. I used Codex to align image features and batch-render the frames so the poster stays still as the campus changes."
+      ],
+      [
+        "Beyond the graphic",
+        "On Instagram our team worked on captions, alt text and longer image descriptions. For a fast sequence of cuts, a static invitation with the same practical details would give readers another way in."
+      ],
+      [
+        "12 Nov · First meetup",
+        "We received 19 RSVPs. Seven people attended in person at UCI’s Cross-Cultural Center. I hosted the gathering and left room for casual conversation."
+      ]
+    ],
+    "stage": "Event held",
+    "tools": "I selected the frames, revised the pace and checked the counter and bilingual copy against the rendered sequence.",
+    "date": "Oct–Nov 2026",
+    "team": "Yanjun Chen, UCI DCC",
+    "stack": "Canva, photography, Codex",
+    "reel": "https://www.instagram.com/reel/DfiQ7EHvtS4/"
+  },
   "dcc": {
     "name": "DCC Visual Identity & Communication",
-    "type": "Visual design",
-    "tags": "access art",
+    "type": "Visual Identity",
+    "tags": "visual",
     "heading": "Move|Together.",
     "role": "Graphic Design & Marketing Intern",
     "status": "Disability Cultural Center · UC Irvine",
@@ -38,66 +314,27 @@
         "Our team writes alt text and image descriptions. For a pop-up announcement, the date, location and invitation need to survive even when the graphic is unavailable."
       ],
       [
-        "Nuggets of Advice · Working drafts",
+        "Nuggets of Advice",
         "I took the title literally. A nugget basket, paper objects and retro food advertising gave the workshops a shared world. A borrowing card suggested reading, a sheet of paper suggested notes and a kitchen timer suggested time management. “Reading, But Easier” turned strategies like spacing and highlighting into menu choices."
       ],
       [
-        "Coffee & Tea · Working draft",
-        "I explored cups as portraits of staff members. A handle, a silhouette or a tiny symbol could suggest who owned the cup. I reduced the number in the composition so each had space to be recognizable."
+        "Coffee & Tea",
+        "I drew four cups as portraits. A cat, a raccoon, a whale and butterfly and flower motifs make each cup recognizable within a shared format."
       ],
       [
-        "Different spaces · Working drafts",
+        "Different spaces",
         "For October’s LGBT Resource Center pop-up, I layered torn paper and bold lettering over rainbow swirls. I tried a jewel collage in a later draft. A wellness collaboration called for softer lavender, peach and organic forms. The shared rule was a clear place to find the event details."
       ]
     ],
-    "stage": "Published + drafts"
-  },
-  "made-of-many": {
-    "name": "Made of Many",
-    "type": "Interaction design",
-    "tags": "access art",
-    "heading": "Made of|Many.",
-    "role": "Concept, interaction direction & WordPress development",
-    "status": "2026 · AI-assisted prototype and institutional implementation",
-    "summary": "A logo to play with, controls for sensory choice and a second build for UCI’s publishing tools.",
-    "lead": "What if visitors could take the DCC mark apart with a fingertip and let it settle back together?",
-    "sections": [
-      [
-        "Collective identity",
-        "On the bulletin board, different textures could belong to a single composition. On screen I wanted the differences to show up in behavior. In the HTML and Canvas prototype, particles vary in size, color and response while holding the silhouette of the center’s mark."
-      ],
-      [
-        "Logo as Fidget Object",
-        "As the pointer moves through the mark, nearby particles drift away and spring back at different rates. I directed the interaction and used AI-assisted coding, including Codex, to explore how the mark could feel like a small fidget object."
-      ],
-      [
-        "Motion with consent",
-        "Visitors can switch motion off, reduce density, change the palette and reveal the welcome banner’s description. Several preferences persist locally. System-level reduced-motion handling is partial, so the main particle behavior still needs accessibility testing."
-      ],
-      [
-        "Where should I go?",
-        "The prototype introduces the center, programs, resources and staff. A comparison explains the distinction between disability culture and disability services. The search field matches sections and directs visitors to related pages using local rules."
-      ],
-      [
-        "Working in WordPress",
-        "UCI’s managed WordPress environment couldn’t host my static prototype directly. I learned the block editor and rebuilt the site with the Frost Child theme. The homepage compares the Disability Services Center and the Disability Cultural Center, giving students a way to decide which center to visit. The particle interaction stayed in the prototype."
-      ],
-      [
-        "Handoff and review",
-        "I worked with campus IT to retain the university header and footer during migration. On mobile I spotted overlapping headings on the About page and a phone number that didn’t work as one link. I documented both with screenshots and followed up with IT, who confirmed the fixes."
-      ],
-      [
-        "What survived implementation",
-        "I coordinated with UCI OIT, Student Affairs IT and CampusPress on the move from development to production. A site future staff could edit mattered more than preserving every interaction. The two screenshots show separate builds."
-      ]
-    ],
-    "stage": "Live site + prototype",
-    "tools": "I directed the interaction and rebuilt the site in WordPress. Codex assisted with prototype code."
+    "stage": "Published + drafts",
+    "date": "Jul–Dec 2026",
+    "team": "UC Irvine Disability Cultural Center",
+    "stack": "Illustration, Canva, print and signage"
   },
   "critters": {
     "name": "Doodle, Color & Collage!",
-    "type": "Participatory art",
-    "tags": "access art",
+    "type": "Participatory Art",
+    "tags": "visual",
     "heading": "Doodle, Color|& Collage!",
     "role": "Original concept · Character design, workshop planning & grant writing",
     "status": "UCI Illuminations · $1,000 award · Pre-production",
@@ -122,7 +359,7 @@
       ],
       [
         "An optional second life",
-        "Keeping the character is a complete way to participate. With permission, contributed pieces could become a collective artwork, a zine or an exhibition. These are plans for the funded project. There are no workshop results to report yet."
+        "Keeping the character is a complete way to participate. With permission, contributed pieces could become a collective artwork, a zine or an exhibition. These are plans for the funded project."
       ],
       [
         "Three drafts",
@@ -141,270 +378,25 @@
       [
         "An invitation to make",
         "critters-steps.png",
-        "Illuminations proposal · 13 October 2026 / 05",
+        "05 · Participants can add an access tool, a favorite object or a setting, then decide whether to share.",
         "Four steps illustrated with raccoons. Pick a critter, customize its colors or access tools, add personal interests or a setting, then keep it or contribute it to a board, shirt or zine."
       ],
       [
         "Three drafts",
         "critters-references.png",
-        "Illuminations proposal · Interaction references / 06",
+        "06 · The paper doll supplies interchangeable parts. The collage wall makes a group contribution optional.",
         "Reference images of a virtual room, stickers and paper dolls illustrate how a quiet book and a collaborative collage wall could inform the workshop."
       ]
     ],
-    "stage": "Funded · In development"
-  },
-  "threadback": {
-    "name": "Threadback",
-    "type": "Product design",
-    "tags": "memory research",
-    "heading": "Threadback|Following an idea",
-    "role": "Co-founder · Product concept, design research & information architecture",
-    "status": "October–December 2026 · Exploratory prototypes",
-    "summary": "A 131-file research workspace, a linear prototype and a proposal for following an idea across revisions.",
-    "lead": "Where did I leave off? By December, the question had changed. How did this idea become what it is?",
-    "sections": [
-      [
-        "01 Nov · Resuming work",
-        "Returning to a research project after two weeks, I could find the proposal but still have to reconstruct a meeting, a reading list and the next decision. I proposed a Resume Brief for students and researchers. It would bring together what I had read, what I had decided and where to start again."
-      ],
-      [
-        "A crowded category",
-        "Mike Chen shared a competitive review. I looked at what I still needed after gathering sources in NotebookLM or connecting notes in Obsidian. A link between two files didn’t tell me which one came first or why I had returned to an earlier argument. That became my design question."
-      ],
-      [
-        "10–12 Nov · A test workspace",
-        "I prepared 131 files based on a research project, substituting short descriptions for sensitive content. I kept drafts, adviser reviews, scripts and outputs in their working relationships. A separate manifest recorded those relationships so we could ask whether someone could find a starting point without being handed the answer. This was test preparation, with no measured usability result."
-      ],
-      [
-        "19 Nov · The linear prototype",
-        "Mike developed the early technical prototypes and investigated document processing, summaries and cost. His desktop build let us follow a thread from a connected folder to a file preview and its source. It made opening a file tangible. I still couldn’t see how two competing drafts could share a parent."
-      ],
-      [
-        "23 Nov · A rope has limits",
-        "I had imagined a rope with knots marking decisions. But an older proposal might be restored after a newer one was rejected. A single line gives every draft a place in time while hiding this return. I proposed a tree for descent and a fishing net for influences that cross between projects."
-      ],
-      [
-        "17 Dec · What a link means",
-        "A text comparison can establish that a paragraph vanished. Only a source such as an adviser’s comment might explain why. I wanted each node to open a readable source, with revisions and supporting evidence close by. A suggested connection should stay visibly unconfirmed until someone checks it."
-      ],
-      [
-        "22 Dec · My atlas experiment",
-        "I made a private HTML map by hand, connecting DCC work, an art workshop, a scholarship proposal and ideas from coursework. When Mike asked what a graph would actually help someone do, I came back to three tasks. Recall a project, notice how it changed and reflect on patterns in my own thinking."
-      ],
-      [
-        "2.0 · Design direction",
-        "The proposed zoom moves from a global map into a project’s branches and then into an individual source. Each level reveals different information. Automatic semantic links, explanations of conceptual changes and cross-platform integration remain open problems. The next evaluation would ask whether a reader can trace a decision and distinguish evidence from a plausible guess."
-      ]
-    ],
-    "stage": "Prototype",
-    "tools": "I defined the use cases and explored the semantic map. Mike Chen built the early desktop prototypes and explored AI document summaries."
-  },
-  "archive": {
-    "name": "Raccoon Archives",
-    "type": "Digital archives",
-    "tags": "memory research",
-    "heading": "Raccoon|Archives",
-    "role": "Product design & information architecture",
-    "status": "Private digital archive · Autobiographical research · December 2026",
-    "summary": "A private digital archive for autobiographical research. I can follow a decision back to the sentence I wrote when I was still weighing my options.",
-    "lead": "I built a private archive because I kept losing the distance between what I wrote, what I later remembered, and what a machine thought I meant.",
-    "sections": [
-      [
-        "Three versions of a sentence",
-        "A note might begin on my phone, reappear in a post, and eventually become part of a longer journal. Searching could bring back three versions. It could not tell me which words I had actually written at the time."
-      ],
-      [
-        "Whose words?",
-        "I built Raccoon Archives to search journals, conversations, posts and notes in Chinese and English. The earliest record I’ve found dates to June 15, 2018. I label my own words, other speakers, quotations and AI summaries separately. Each edited entry links to its source."
-      ],
-      [
-        "A day at a time",
-        "I cut the extra dashboard pages and kept a calendar on the Timeline. I can pick a day and read it. “On this day” brings back entries I’ve forgotten to look for. To compare periods, I gave the date range two movable endpoints."
-      ],
-      [
-        "28 Dec · A private corpus",
-        "From 5,309 deduplicated index entries, I selected 749 records for a private research collection. A local tool filters by date, source and topic, then divides the material into volumes with a shared contents page for reading across AI models."
-      ],
-      [
-        "One sentence, several uses",
-        "When did I first consider changing my graduation date? I can open a passage in Thought Evolution, return to the original journal, select one sentence and attach it to a branch of the decision tree. Later I can read it in context, alongside the options I set aside."
-      ],
-      [
-        "Raccoon Research Institute",
-        "The five research tools share a source reader. A paragraph copied into two places on the same day appears once in the research view. Both sources remain available. I can check which version I cited, correct an attribution or record a different interpretation without changing the original."
-      ],
-      [
-        "Local verification",
-        "The first integration passed 331 automated tests. I also checked desktop and mobile interactions, followed citations across modules and tested whether permission boundaries held across sources."
-      ],
-      [
-        "Next steps",
-        "My proposed architecture separates preservation, shared records, research, curation and AI access. I’m still working toward a shared identifier for each event, fuller version histories for projects and decisions, and a way to undo an event merge."
-      ]
-    ],
-    "modules": [
-      [
-        "Digital Archives",
-        "Preservation",
-        "Import files, search across sources and restore prior versions."
-      ],
-      [
-        "Life Chronicle",
-        "Reading",
-        "Move from a day to a yearly overview or an offline yearbook."
-      ],
-      [
-        "Personal Museum",
-        "Curation",
-        "Collect images, work and cultural references with personal notes."
-      ],
-      [
-        "Memory Graph",
-        "Relationships",
-        "Trace people, places and projects back to supporting records."
-      ],
-      [
-        "Linguistics Lab",
-        "Language",
-        "Compare phrases and code-switching in context across years."
-      ],
-      [
-        "Thought Evolution",
-        "Interpretation",
-        "Read earlier and later accounts of the same question side by side."
-      ],
-      [
-        "Decision Archaeology",
-        "Choices",
-        "Keep alternatives, constraints and outcomes on a branching timeline."
-      ],
-      [
-        "Project Archaeology",
-        "Process",
-        "Follow revisions, pauses and restarts across multiple sources."
-      ],
-      [
-        "Life Intelligence Engine",
-        "Local implementation",
-        "Check citations, compare expectations with outcomes and export research notes."
-      ]
-    ],
-    "closing": "I want to be able to read an old sentence, disagree with the person who wrote it, and still find every word exactly where I left it.",
-    "request": "For a walkthrough of the latest interface and features,",
-    "stage": "Private application",
-    "tools": "I chose the scope, navigation and rules for cleaning records. Codex implemented much of the indexing, search, task queue and test code."
-  },
-  "petr": {
-    "name": "Naming Under Pseudonymity",
-    "type": "Cultural inquiry",
-    "tags": "research",
-    "heading": "Naming Under|Pseudonymity",
-    "role": "Undergraduate researcher · March–December 2026",
-    "status": "IRB application submitted · 27 December 2026",
-    "summary": "How do a chosen name and a familiar costume help people recognize a Petr creator across sticker drops?",
-    "lead": "Can a creator build a reputation in a community while keeping their legal name private?",
-    "sections": [
-      [
-        "Two names",
-        "In March, I wrote “Naming the Facets of the Self: From Semantics to Pragmatics.” Keming and Karina refer to the same person. Yet which name someone uses can say something about where we met. In June, a playful creator name brought that question to UCI’s sticker community."
-      ],
-      [
-        "From names to conventions",
-        "I began noticing how people named themselves across platforms. At UC Irvine, petr creators give away stickers under individual or shared accounts. I became interested in the names creators choose for themselves, how they learn naming conventions and what makes a name recognizable."
-      ],
-      [
-        "A change in terms",
-        "My adviser, Professor Tom Boellstorff, helped me separate anonymity from pseudonymity. A creator can return to each drop in a familiar costume and under the same name. I’m asking how people learn to recognize that public persona, or “petrsona,” across encounters."
-      ],
-      [
-        "Choosing an entry point",
-        "A study that invited participants to choose photographs gave me a methodological starting point. What if a creator selected a name or an earlier sticker and used it to tell the story of a decision? That choice gives the creator a say in where the conversation begins."
-      ],
-      [
-        "18 Nov · Coding structure",
-        "My November 18, 2026 worksheet tracks 327 username forms across 46 fields. In a December 1 discussion, I reported 314 names. I can’t reconcile the two counts from the records alone. Neither measures individual creators. People can rename an account or share one."
-      ],
-      [
-        "Research design",
-        "I developed a study question and drafted participant information and consent materials. The plan invites adult creators who have contributed to individual or shared UCI petr accounts. A private interview would usually take 20–45 minutes, online or on campus."
-      ],
-      [
-        "Credit and consent",
-        "A creator might want credit under a stage name. I would ask separately about attribution, discussing a sticker, and permission to photograph or reproduce it. A searchable handle can lead back to a person."
-      ],
-      [
-        "27 Dec · IRB submission",
-        "I submitted the IRB application on December 27. The interview plan keeps public observations separate from material shared with consent."
-      ]
-    ],
-    "request": "For the full study and its latest updates,",
-    "slides": [
-      [
-        "Two names",
-        "petr-title.png",
-        "November 2026 · Research presentation / 01",
-        "Pseudonyms and Recognition. Naming Practices in UCI’s Petr Creator Community, by Karina Keming Yang. A photograph shows illustrated campus stickers."
-      ],
-      [
-        "From names to conventions",
-        "petr-names.png",
-        "November 2026 · A name I saw, and a name I imagined / 05",
-        "I read My Petr Romance as a possible reference to My Chemical Romance. The creator has not confirmed it. I imagined The Petr Network after The Social Network. When do other creators’ names become resources for a new naming choice?"
-      ]
-    ],
-    "stage": "IRB submitted",
-    "tools": "I designed the coding categories and reviewed interpretations. Codex assisted with collecting and checking public names."
-  },
-  "chnnd": {
-    "name": "CHNND",
-    "type": "Accessible writing",
-    "tags": "access art",
-    "heading": "Making room|for a community",
-    "role": "Founding organizer · Project lead & visual designer",
-    "status": "UC Irvine · October–November 2026",
-    "summary": "A bilingual invitation, a poster that travels across campus and the first Chinese-speaking neurodivergent meetup.",
-    "lead": "How do you invite someone into a community when the word on the poster may be unfamiliar?",
-    "sections": [
-      [
-        "Designing the invitation",
-        "I started CHNND, the Chinese-Speaking Neurodivergent Community, with co-organizer Yanjun Chen, who led graduate student outreach. The DCC provided institutional support. I planned and hosted the meetup and designed the campaign. People could join without a diagnosis, including allies."
-      ],
-      [
-        "Why a zebra?",
-        "I was exploring animal mascots when I decided to print in black and white to keep costs down. That brought me back to a suggestion Professor Cherlyn Ng made while I was preparing my Illuminations art project. She told me about the zebra as a symbol for people with rare conditions and the old medical saying, “when you hear hoofs, you think of horses, not zebras.”"
-      ],
-      [
-        "A zebra thinking about pizza",
-        "The stripes would come through on a photocopier. The pizza in the thought bubble gave people a glimpse of the evening. In Canva, I set CHINESE-SPEAKING and MEETUP in solid letters and outlined NEURODIVERGENT between them."
-      ],
-      [
-        "One line in two languages",
-        "Repeating the audience in the body copy cost space. I used that line to explain neurodivergence with familiar examples. Including both 孤独症 and 自闭症 made room for different Chinese vocabularies for autism."
-      ],
-      [
-        "From wall to RSVP",
-        "I posted about 32 flyers and used a QR code to connect the campus wall to registration. At an early checkpoint, 3 of 10 respondents mentioned a physical flyer. That small snapshot could not tell us which channel worked best."
-      ],
-      [
-        "A poster that travels",
-        "I took 30 campus photographs and directed a match-cut edit that held the poster in place as the background changed. Codex helped match image features, align frames and render the sequence. I selected the images and revised the pace, counter, bilingual message and graphic details."
-      ],
-      [
-        "Beyond the graphic",
-        "On Instagram our team worked on captions, alt text and longer image descriptions. For a fast sequence of cuts, a static invitation with the same practical details would give readers another way in."
-      ],
-      [
-        "12 Nov · First meetup",
-        "We received 19 RSVPs. Seven people attended in person at UCI’s Cross-Cultural Center. I hosted the gathering and left room for casual conversation."
-      ]
-    ],
-    "stage": "Event held",
-    "tools": "I designed the campaign, took the photographs and directed the edit. Codex assisted with frame alignment and video rendering."
+    "stage": "Funded · In development",
+    "date": "Fall 2026 · 2026–27 funding",
+    "team": "UCI Illuminations",
+    "stack": "Modular paper characters, collage"
   },
   "access-translated": {
     "name": "Access, Translated",
-    "type": "Social design",
-    "tags": "access research",
+    "type": "Social Design",
+    "tags": "research",
     "heading": "Access,|Translated.",
     "role": "Independent project proposal",
     "status": "2027 Strauss Scholarship · Third proposal draft",
@@ -441,9 +433,12 @@
       ],
       [
         "What would count as learning?",
-        "Picking up a sticker shows exposure. Responding to a scenario or trying a more specific request is a different kind of participation. I proposed testing reusable scenario cards and bilingual facilitator materials before delivery. This is education, with no screening or diagnostic component. The proposal does not establish an award or program launch."
+        "Picking up a sticker shows exposure. Responding to a scenario or trying a more specific request is a different kind of participation. I proposed testing reusable scenario cards and bilingual facilitator materials before delivery. This is education, with no screening or diagnostic component."
       ]
     ],
-    "stage": "Grant proposal"
+    "stage": "Grant proposal",
+    "date": "Oct–Dec 2026",
+    "team": "Independent proposal",
+    "stack": "Scenario cards, bilingual facilitation"
   }
 }

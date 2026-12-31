@@ -1,3 +1,4 @@
+import exhibits
 import gallery
 """Build the static public pages with Python 3. Keep private materials outside this repository."""
 import json
@@ -12,7 +13,10 @@ contact='<a href="https://www.linkedin.com/in/karina-keming-yang-37ar653/">Linke
 import re
 def page(*args):
     html=render_page(*args)
-    return re.sub(r'(?<!aria-hidden="true">)([↗↓↑→←])',r'<span aria-hidden="true"></span>',html)
+    path=next((f'projects/{k}.html' for k,p in projects.items() if p['name']==args[0]),'projects/research.html' if args[0]=='Research Journey' else '')
+    canonical='https://kyky436.github.io/'+path
+    html=html.replace('</head>',f'<link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{e(args[0])} · Karina Keming Yang"><meta property="og:description" content="{e(args[1])}"><meta property="og:image" content="https://kyky436.github.io/assets/move.png"><meta property="og:image:alt" content="{e(media["move"][2])}"><meta name="twitter:card" content="summary_large_image"></head>')
+    return re.sub(r'(?<!aria-hidden="true">)([↗↓↑→←])',r'<span aria-hidden="true">\1</span>',html)
 
 def render_page(title,desc,body,base=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
@@ -75,9 +79,10 @@ for i,(slug,p) in enumerate(projects.items(),1):
     rows+=f'''<a class="project" data-category="{p['tags']}" href="projects/{slug}.html"><span class="project-number">{i:02}</span><div><h3 class="project-title">{e(p['name'])}</h3><span class="stage">{e(p['stage'])}</span><p class="project-description">{e(p['summary'])}</p></div><span class="project-type">{p['type']}</span><span class="project-arrow" aria-hidden="true">↗</span></a>'''
     first,last=p['heading'].split('|')
     body=f'''<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><span>{i:02} / {len(projects):02}</span><a class="download" href="../pdf/{slug}.pdf" download>Project PDF ↓</a></div>
-    <section class="case-hero {slug}"><div><span class="eyebrow">{e(p['name'])} / {e(p['role'])}</span>
-    <h1>{e(first)} <em>{e(last)}</em></h1><p class="case-lede">{e(p['lead'])}</p><span class="stage">{e(p['stage'])}</span> <span class="micro">{e(p['status'])}</span></div>{openings[slug]}</section>
+    {exhibits.metadata(slug,p,media)}<section class="case-hero {slug}"><div>
+    <h1>{e(first)} <em>{e(last)}</em></h1><p class="case-lede">{e(p['lead'])}</p><span class="micro">{e(p['status'])}</span></div>{openings[slug]}</section>
     <div class="case-body">'''
+    body+=exhibits.extra(slug,p)
     for label,copy in p['sections']:
         body+=section(label,copy)
         for anchor,file,caption,alt in p.get('slides',[]):
@@ -110,7 +115,7 @@ for i,(slug,p) in enumerate(projects.items(),1):
     if 'request' in p:
         body+=f'<p class="request"><small>{e(p["request"])} <a href="mailto:keminy1@uci.edu">email me</a>.</small></p>'
     related={'dcc':'critters','critters':'access-translated','access-translated':'chnnd','chnnd':'made-of-many','made-of-many':'dcc','archive':'threadback','threadback':'archive','petr':'threadback'}
-    body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Portfolio.pdf" download>Full portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
+    body+=f'</div><div class="case-cta"><a class="download" href="../pdf/Karina-Yang-Product-Design-Portfolio.pdf" download>12-page portfolio PDF ↓</a><br><br><span class="micro">Related work</span><br>{link(related[slug])}</div></div>'
     (out/f'projects/{slug}.html').write_text(page(p['name'],p['summary'],body,'../'))
 journey = '<div class="container"><div class="casebar"><a href="../index.html#work">← All work</a><a class="download" href="../pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a></div><div class="case-body journey"><span class="eyebrow">UC Irvine / Cognitive sciences</span><h1>Research <em>journey</em></h1><p class="case-lede">'+e(research['lead'])+'</p>'
 for date,lab,copy in research['entries']:
@@ -119,9 +124,14 @@ for date,lab,copy in research['entries']:
 journey+='<div class="case-cta">'+link('petr')+' · '+contact+'</div></div></div>'
 (out/'projects/research.html').write_text(page('Research Journey',research['lead'],journey,'../'))
 home=Path('home.template').read_text().format(intro=e(research['intro']),move_alt=e(media['move'][2]))+f'''<div class="project-list">{rows}</div></section>
-{gallery.highlights()}
-<section id="about" class="container"><h2>About <em>me</em></h2><div><p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
-<p>At UC Irvine, I work on visual perception and rhythm studies. I’m also developing an independent project on how Petr creators choose their names.</p>
-<a class="explore" href="projects/research.html">Research journey →</a><br>
-<a class="explore" href="pdf/Karina-Yang-Portfolio.pdf" download>Download the full portfolio ↓</a></div></section>'''
+<section id="about" class="container"><h2>About <em>me</em></h2><div><p>I study cognitive sciences and minor in philosophy at UC Irvine. I expect to graduate in March 2028. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
+<p>As a UROP Fellow, I study speech and rhythm. I’m also developing an independent project on how Petr creators choose their names.</p>
+<p class="micro">DegreeWorks · Dec 9, 2026 · Overall GPA 3.896 · Major 3.911 · Upper division 3.940</p><a class="explore" href="projects/research.html">Research journey →</a><br>
+<a class="explore" href="pdf/Karina-Yang-Product-Design-Portfolio.pdf" download>Download the 12-page portfolio ↓</a></div></section>'''
+home+=gallery.highlights()
 (out/'index.html').write_text(page('Field Notes','Karina Keming Yang’s design portfolio at UC Irvine.',home))
+
+if not private:
+    urls=['']+[f'projects/{k}.html' for k in [*projects,'research']]+['pdf/Karina-Yang-Product-Design-Portfolio.pdf','pdf/Karina-Yang-Resume.pdf']
+    Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://kyky436.github.io/{u}</loc></url>' for u in urls)+'</urlset>')
+    Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://kyky436.github.io/sitemap.xml\n')

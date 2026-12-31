@@ -49,3 +49,14 @@ img{width:100%;display:block;margin-bottom:7px}
 .wall:has(.staff) img{background:white}
 .slides figure{margin:0 0 20px}
 .slides img{height:378px;object-fit:contain}
+.row{margin:18px 0}
+.row>div{display:flex;align-items:center;justify-content:center;gap:18px}
+.row img{max-height:315px;max-width:100%;width:auto;min-width:0;object-fit:contain}
+.row img:not(:only-child){max-height:275px;max-width:47%}
+.row img:nth-last-child(3),.row img:nth-last-child(3)~img{max-width:30%;max-height:226px}
+.row figcaption{text-align:center;margin-top:7px}
+.diagram svg{width:470px;margin:auto}
+.fixture{border-left:3px solid var(--blue);padding:18px 24px 4px;background:#f3f6ff;margin:18px 0}
+.fixture small{color:var(--blue)}
+.entry{font-size:18px}
+main h1,main h2{font-variant-ligatures:none}

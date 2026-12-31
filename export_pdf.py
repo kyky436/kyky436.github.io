@@ -20,8 +20,9 @@ ranges={}
 def sheet(slug,title,body,section):
     number=len(sheets)+1
     link=url+('projects/'+slug+'.html' if slug else '')
-    sheets.append(f'''<article id="p{number}"><header><a href="{url}">K. / FIELD NOTES</a><span>{section}</span></header>
-    <main>{body}</main><footer><a href="{contact}">Karina Keming Yang ↗</a><a href="{link}">{e(title)} ↗</a><span>{number:02}</span></footer></article>''')
+    folio=number if number<=12 else number-start
+    sheets.append(f'''<article id="p{number}"><header><a href="{link}">{section}</a><span>{folio:02}</span></header>
+    <main>{body}</main></article>''')
 
 def pair(keys):
     body=''
@@ -39,21 +40,72 @@ def title(text):
     return '<h2>'+e(text)+'</h2>'
 def pull(text):
     return '<blockquote>'+e(text)+'</blockquote>'
-sheet('','Portfolio','COVER','DESIGN &amp; RESEARCH PORTFOLIO')
-toc=''
+def gallery_row(keys,caption):
+    images=''
+    for k in keys:
+        if k in media:
+            src,_,alt,*_=media[k]
+        else:
+            item=gallery.works[k]
+            src='posters/'+k+item.get('ext','.png')
+            alt=item['alt']
+        images+=f'<img src="assets/{src}" alt="{e(alt)}">'
+    return f'<figure class="row"><div>{images}</div><figcaption>{e(caption)}</figcaption></figure>'
+
+def sample():
+    return f'<figure class="row"><a href="{url}assets/archive-study.html"><img src="assets/archive-study.png" alt="Fictional journal records displayed beside a calendar.">Try the interactive design study · Synthetic data</a></figure>'
+
+def tree():
+    html=Path('projects/threadback.html').read_text()
+    return '<div class="diagram"><svg'+html.split('<svg',1)[1].split('</svg>')[0]+'</svg></div><small>Illustrative model · Solid branches trace versions. A dotted line marks an unverified influence.</small>'
+
+def chapter(k,heading,body):
+    a=data[k]
+    sheet(k,a['name'],title(heading)+body,a['type'].upper())
+
+def excerpts(k,*indices):
+    return sections([data[k]['sections'][n] for n in indices])
+
+def fixture(name,items):
+    return '<div class="fixture"><small>'+e(name)+'</small>'+''.join('<p>'+e(text)+'</p>' for text in items)+'</div>'
+
+def mail():
+    return f'<p><a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a> · <a href="{url}">kyky436.github.io</a> · <a href="{contact}">LinkedIn</a> · <a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé</a></p>'
+
+bookmarks=[('Threadback',2),('Made of Many',5),('Raccoon Archives',7),('Naming Under Pseudonymity',9),('CHNND',10),('DCC Visual Identity',11),('Research & contact',12)]
+contents=''.join(f'<a class="entry" href="#p{n}">{n:02}　{e(label)}</a>' for label,n in bookmarks)
+sheet('','Portfolio','<h1>Karina Keming Yang</h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected</p><p>Seeking Summer 2027 internships in product design, UX research and UX engineering.</p>'+mail()+title('Selected work')+contents,'PRODUCT DESIGN / RESEARCH')
+k='threadback'
+chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Three questions that changed the product',['01 Nov　Where did I leave off?','17 Nov　How are these things connected?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
+chapter(k,'When a line needs to branch',tree()+excerpts(k,4,5)+pull('A comparison shows what disappeared. An adviser’s comment might explain why.'))
+chapter(k,'Testing the path back to a source',excerpts(k,2)+fixture('Manifest · Evaluation tasks',['Drafts　Identify the current version and its parent.','Feedback　Locate the comment behind an edit.','Outputs　Trace a result back to its script.'])+excerpts(k,6)+sections([('Responsibility',data[k]['tools'])]))
+k='made-of-many'
+chapter(k,'Made of Many','<small>Interaction design and WordPress development · UCI Disability Cultural Center</small>'+pull('How much motion belongs on a campus resource page?')+gallery_row(['prototype'],'HTML prototype · Particle controls and the welcome banner')+excerpts(k,1,2)+f'<p><a href="{media["prototype"][3]}">Open interactive prototype</a></p>')
+chapter(k,'From prototype to production',gallery_row(['wordpress'],'Published campus site · WordPress and the Frost Child theme')+excerpts(k,4,5,6)+f'<p><a href="{media["wordpress"][3]}">Visit the campus website</a></p>')
+k='archive'
+chapter(k,'Raccoon Archives','<small>Product design and information architecture · Private application</small>'+pull(data[k]['lead'])+excerpts(k,1,2)+sample()+excerpts(k,4))
+chapter(k,'Keeping every source',excerpts(k,5,3,6)+sections([('Engineering collaboration',data[k]['tools'])])+pull(data[k]['closing']))
+k='petr'
+chapter(k,'Naming Under Pseudonymity','<small>Qualitative research · IRB application submitted December 27, 2026</small>'+pull(data[k]['lead'])+excerpts(k,2,4)+fixture('Coding framework',['Username　Record the spelling of the handle.','Display name　Check how the creator labels the account.','Bio　Look for explicit evidence of shared authorship.'])+excerpts(k,6))
+k='chnnd'
+chapter(k,'CHNND · A bilingual invitation',gallery_row(['meetup'],'Chinese-Speaking Neurodivergent Community · UC Irvine')+excerpts(k,1,5,7)+f'<p><a href="{data[k]["reel"]}">Watch the campus match cut</a></p>')
+k='dcc'
+chapter(k,'Move Together',gallery_row(['move','shirt'],'Original crossing illustration and T-shirt mockup')+excerpts(k,1,2)+gallery_row(['gateway'],'Student Center digital signage · UC Irvine'))
+sheet('research','Research journey',title('Research & contact')+pull(research['lead'])+sections([(lab,copy) for date,lab,copy in research['entries']])+mail(),'UC IRVINE / COGNITIVE SCIENCES')
+assert len(sheets)==12
+
 cuts={'dcc':3,'made-of-many':3,'critters':3,'threadback':3,'archive':4,'petr':3,'chnnd':3,'access-translated':3}
-second=['A visual language across campus','From prototype to production','Participation by choice','Beyond the linear thread','From a sentence to a decision','From names to evidence','From flyer to first meetup','Three drafts, one program']
+second=dict(zip(['dcc','made-of-many','critters','threadback','archive','petr','chnnd','access-translated'],['A visual language across campus','From prototype to production','Participation by choice','Beyond the linear thread','From a sentence to a decision','From names to evidence','From flyer to first meetup','Three drafts, one program']))
 for i,(slug,p) in enumerate(data.items()):
     start=len(sheets)
     name=p['name']
-    toc+=f'<a class="entry" href="#p{start+1}"><b>{i+1:02}</b><span>{e(name)}</span><small>{e(p["type"])}</small><b>{start+1:02}</b></a>'
-    headline=p['heading'].split('|')
-    head=f'<h1>{e(headline[0])} <em>{e(headline[1])}</em></h1><small>{e(p["role"])}<br>{e(p["stage"])} · {e(p["status"])}</small>'
+    headline=p["name"]
+    head=f'<h1>{e(headline)}</h1><small>{e(p["role"])}<br>{e(p["stage"])} · {e(p["status"])}</small>'
     first=head+pull(p['lead'])
     label=f'{i+1:02} / {p["type"].upper()}'
     visual={
-      'dcc':pair(['move','shirt']),
-      'made-of-many':pair(['prototype','wordpress']),
+      'dcc':gallery_row(['move','shirt'],'Original illustration and T-shirt mockup'),
+      'made-of-many':gallery_row(['prototype','wordpress'],'Interactive prototype and published WordPress site'),
       'critters':strip(['Choose an animal','Add what it needs','Add what it loves','Keep it or share']),
       'archive':'<div class="quote" lang="zh-Hans">留下一点今天。零碎一点，也没关系。<br><small>Leave a little of today here. Fragments are welcome, too.</small></div>',
       'threadback':strip(['Where did I leave off?','How are these things connected?','How did this idea become what it is?']),
@@ -66,12 +118,12 @@ for i,(slug,p) in enumerate(data.items()):
     if slug=='chnnd':
         first+=pull('A casual space to connect and share experiences around neurodivergence (如孤独症[自闭症]/ADHD等).')
     sheet(slug,name,first,label)
-    rest=title(second[i])+sections(p['sections'][cut:])
+    rest=title(second[slug])+sections(p['sections'][cut:])
     if slug=='threadback':
-        html=Path('projects/threadback.html').read_text()
-        rest+='<div class="diagram"><svg'+html.split('<svg',1)[1].split('</svg>')[0]+'</svg><small>Explanatory diagram<br>Solid / version history<br>Dashed / possible influence</small></div>'
+        sheet(slug,name,title('Reading a connection')+tree()+excerpts(slug,5),label)
+        rest=title(second[slug])+excerpts(slug,3,4,6,7)
     if slug=='archive':
-        rest+='<div class="quote">────○══════○────<br><small>Date range sketch · Move either endpoint to narrow the years in view.</small></div>'
+        rest+=pull(p['closing'])
     if slug=='chnnd':
         rest+=strip(['About 32 posted flyers','19 RSVPs','7 people in person'])
     if slug=='made-of-many':
@@ -79,31 +131,19 @@ for i,(slug,p) in enumerate(data.items()):
     request=f'<p><small>{e(p["request"])} <a href="mailto:keminy1@uci.edu">email me</a>.</small></p>' if 'request' in p else ''
     if 'tools' in p:
         rest+=sections([('Tools & AI assistance',p['tools'])])
-    sheet(slug,name,rest,label)
+    sheet(slug,name,rest+(request if slug=='archive' else ''),label)
+    if slug=='archive':
+        sheet(slug,name,title('Calendar to source')+sample()+sections([(m,c) for m,b,c in p['modules']]),label)
     if p.get('slides'):
         slides=''.join(f'<figure><a href="{url}assets/{file}"><img src="assets/{file}" alt="{e(alt)}">{e(cap)}</a></figure>' for _,file,cap,alt in p['slides'])
         sheet(slug,name,'<div class="slides">'+slides+'</div>'+request,label)
-    if slug=='archive':
-        mods=''.join(f'<div class="module"><strong>{e(a)}</strong><small>{e(b)}</small><span>{e(c)}</span></div>' for a,b,c in p['modules'])
-        sheet(slug,name,title('Inside Raccoon Archives')+mods+pull(p['closing'])+request,label)
-    if slug in ('dcc','chnnd'):
-        for group in (gallery.groups[:-1] if slug=='dcc' else gallery.groups[-1:]):
-            plates=title(group['title'])+gallery.wall(group['items'],url,True)
-            if 'note' in group:
-                plates+=sections([('Staff carousel' if group['items'][0]['key']=='staff' else 'Reading from a distance',group['note'])])
-            sheet(slug,name,plates,label)
+    if slug=='dcc':
+        sheet(slug,name,title('Campus communication')+gallery_row(['gateway'],'Student Center marquee')+gallery_row(['pride','wellness'],'October pop-ups · LGBT Resource Center and Wellness Center')+gallery_row(['womxn','paws'],'November events · Womxn’s Center and Paws, Rights & Trivia!'),label)
+        sheet(slug,name,title('People and details')+gallery_row(['staff','karina'],'Meet the DCC team · Cover and Karina Keming Yang')+gallery_row(['tea'],'Coffee & Tea · Cat, raccoon, whale and floral cup illustrations')+sections([('Design study',p['sections'][8][1])]),label)
+        sheet(slug,name,title('Working drafts & visual studies')+gallery_row(['nuggets','reading','time'],'Nuggets of Advice · Series, reading and time management')+gallery_row(['gems','transfer','map'],'Collage, transit lines and a campus map')+gallery_row(['serif','narrow','round'],'Masthead studies · Serif, condensed and rounded'),label)
+    if slug=='chnnd':
+        sheet(slug,name,title('The meetup flyer')+gallery.wall([gallery.works['meetup']],url,True),label)
     ranges[slug]=(start,len(sheets))
-journey=title('Research journey')+pull(research['lead'])
-journey+=sections([(date,lab+' — '+copy) for date,lab,copy in research['entries']])
-journey+=f'<p><a href="{url}projects/petr.html">Read the Petr case study ↗</a></p>'
-sheet('research','Research journey',journey,'UC IRVINE / COGNITIVE SCIENCES')
-cover=f'''<div class="cover"><div><img class="orbit" src="assets/orbit.svg" alt=""><h1>Karina<br><em>Keming Yang</em></h1>
-<p>{e(research['intro'])}</p></div>
-<figure><img class="move" src="assets/move.png" alt="{e(media["move"][2])}">Move Together / 2026</figure></div>
-<h2>Selected <em>work</em></h2>{toc}<small><a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé PDF ↗</a> · <a href="#p{len(sheets)}">Research journey / {len(sheets)}</a> · <a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a></small>
-<p>I’m Karina Keming Yang, a cognitive sciences student at UC Irvine. A raccoon I drew for a campus T-shirt became the starting point for an art workshop proposal. Thinking about my two names led me to ask how sticker creators choose theirs.</p>
-<p>I keep a visual archive of the decisions behind my work, including the versions I set aside.</p>'''
-sheets[0]=sheets[0].replace('<main>COVER</main>',f'<main>{cover}</main>')
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
@@ -130,10 +170,19 @@ for l in doc[0].get_links():
         pg=doc[0]
         pg.delete_link(l)
         pg.insert_link(dict(kind=fitz.LINK_GOTO,page=int(l['uri'].split('#p')[-1])-1,to=fitz.Point(0,0),**{'from':l['from']}))
-doc.set_toc([[1,p['name'],ranges[k][0]+1] for k,p in data.items()]+[[1,'Research journey',len(sheets)]])
-doc.save(folder/'Karina-Yang-Portfolio.pdf',garbage=4,deflate=True)
+book=fitz.open()
+book.insert_pdf(doc,from_page=0,to_page=11)
+cover=book[0]
+for name,n in bookmarks:
+    rect=cover.search_for(name)[0]
+    cover.insert_link({'kind':fitz.LINK_GOTO,'page':n-1,'from':fitz.Rect(39,rect.y0-3,553,rect.y1+3),'to':fitz.Point(0,0)})
+book.set_toc([[1,title,n] for title,n in bookmarks])
+book.set_metadata({'title':'Product Design Portfolio · Karina Keming Yang','author':'Karina Keming Yang'})
+book.save(folder/'Karina-Yang-Portfolio.pdf',garbage=1,deflate=True)
+with fitz.open(folder/'Karina-Yang-Portfolio.pdf') as check:
+    assert [x['page']+1 for x in check[0].get_links() if x['kind']==fitz.LINK_GOTO]==[n for _,n in bookmarks]
 for slug,(a,b) in ranges.items():
     single=fitz.open()
     single.insert_pdf(doc,from_page=a,to_page=b-1)
     single.set_metadata({'title':data[slug]['name'],'author':'Karina Keming Yang'})
-    single.save(folder/(slug+'.pdf'),garbage=4,deflate=True)
+    single.save(folder/(slug+'.pdf'),garbage=1,deflate=True)

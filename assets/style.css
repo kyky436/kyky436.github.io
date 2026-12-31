@@ -247,3 +247,20 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
 @media(max-width:860px){.petr h1{font-size:min(14vw,82px)}}
 .picks>div,#urop{scroll-margin-top:28px}
 a>span[aria-hidden]{margin-inline:.15em}
+.hero{padding:52px 0;grid-template-columns:62% 1fr}
+.hero h1{margin:20px 0}
+.facts,.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-block:1px solid var(--line);padding:22px 0;margin:0 0 48px;font-size:16px}
+.facts dt,.measures small{display:block;font:12px var(--mono);color:var(--blue);margin-bottom:6px;text-transform:uppercase}
+.facts a{display:block;color:var(--blue);margin:4px 0}
+.review{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0 48px;text-align:left;overflow-wrap:anywhere}
+.review caption{font:36px var(--serif);text-align:left;margin:14px 0}
+.review th,.review td{padding:12px 8px;border-block:1px solid var(--line);vertical-align:top}
+.review thead,.pending{color:var(--blue);background:#f4f6fc}
+.pending,.reel{margin:20px 0 34px;padding:22px;border:1px dashed var(--blue)}
+.measures{font:clamp(26px,4vw,46px) var(--serif)}
+.reel iframe{display:block;margin:16px auto;width:min(100%,400px);height:610px;border:none}
+#posters .wall{grid-template-columns:2fr 1fr 1fr}
+#posters .wall .plate{grid-column:auto;width:100%}
+#posters{padding-bottom:40px}
+.project-type{overflow-wrap:anywhere}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr;font-size:14px;gap:16px}.review{font-size:14px}.measures{grid-template-columns:1fr}#posters .wall{display:grid;grid-template-columns:1fr 1fr}#posters .wall .gateway{grid-column:1/-1}}

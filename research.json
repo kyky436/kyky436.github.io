@@ -1,6 +1,6 @@
 {
   "intro": "I work across visual design, interaction design, and research. My projects explore how people describe their needs, build shared meaning, and trace ideas as they change.",
-  "lead": "In 2024, I became curious about AI voice technology. At UC Irvine, I’ve since studied how people interpret ambiguous scenes, coordinate speech with rhythm, and choose names that others recognize.",
+  "lead": "I started with a question about AI voices in 2024. Studying speech and rhythm led me to ask how we recognize people across encounters. Philosophy gives me a second question for every measurement. What does the evidence actually support? That question also guides how I design AI research tools.",
   "entries": [
     [
       "September 2025",
@@ -10,12 +10,17 @@
     [
       "March 2026",
       "Auditory & Language Neuroscience Lab",
-      "As a 2026–27 UROP Fellow, I designed a study with Professor Gregory Hickok on how complex speech articulation relates to rhythmic coordination. I presented the design in November. Data collection is planned for 2027. In ongoing lab studies, I help recruit participants, refine tapping protocols and collect data."
+      "With Professor Gregory Hickok, I designed “Investigating the Link Between Complex Articulatory Speech and Rhythmic Coordination in Healthy Populations.” In December 2026, I received a $500 UROP Research Experience Fellowship and supplemental support from the School of Social Sciences. I presented the design in November. Data collection is planned for 2027."
     ],
     [
       "October 2026",
       "Department of Anthropology",
       "For my independent Campuswide Honors project, I’m studying pseudonyms in UCI’s Petr sticker community with Professor Tom Boellstorff. I coded 327 username forms in a November 18, 2026 snapshot and designed interviews that let creators choose which name or sticker to discuss first."
+    ],
+    [
+      "Methods",
+      "Research training",
+      "Behavioral data collection, transcript review, tapping protocols, a 46-field naming worksheet and coursework in fMRI. In Threadback, I apply the same distinction between observation and inference to AI-suggested links."
     ]
   ]
 }

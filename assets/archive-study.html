@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calendar to source · Illustrative study</title>
+<style>
+@import url('fonts/fonts.css');
+*{box-sizing:border-box}body{margin:0;padding:4%;color:#21362e;background:#f7f6ee;font:18px/1.45 'DM Sans',sans-serif}
+header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:14px/1.5 'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+main{display:grid;grid-template-columns:36% auto;gap:6%;border-block:1px solid #9aa99e;margin:20px 0;padding:30px 0}
+h1,h2{font:normal 38px/1 'Instrument Serif',Georgia;margin:0 0 20px}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:14px;text-align:center}
+button,span{font:inherit;border:0;line-height:34px;color:inherit}button{cursor:pointer;background:#d3e4ce}button[aria-pressed=true]{color:white;background:#305040}
+button:focus-visible{outline:3px solid blue}blockquote{font:normal 28px/1.2 Georgia;margin:14px 0 20px}small{font:14px 'DM Mono',monospace}
+input{width:100%;accent-color:#305040}label{display:block;margin-top:18px;font-size:14px}
+@media(max-width:640px){main{display:block}article{margin-top:22px}}
+</style>
+<header>Raccoon Archives / Timeline <b>Design study · Synthetic data</b></header>
+<main><section><h2>June 2026</h2><div id="days"></div><label>Compare through June <output id="end">24</output><input type="range" min="3" max="30" value="24"></label></section>
+<article aria-live="polite"><small id="date"></small><h1>Finding a quiet table</h1><blockquote id="quote"></blockquote><small>Thought Evolution / June 3 onward</small><p id="change"></p><small id="source"></small></article></main>
+<footer>Select a highlighted day <b>Illustrative records only</b></footer>
+<script>
+const notes={3:'I thought a bigger table would help us work together.',12:'We moved away from the door. It was easier to hear everyone.',24:'Next time I’ll reserve the small room at the back.'};
+const byId=id=>document.getElementById(id);
+const range=document.querySelector('input');
+function render(n){
+ byId('days').replaceChildren();
+ for(const day of ['M','T','W','T','F','S','S']){let el=document.createElement('span');el.textContent=day;byId('days').append(el)}
+ for(let i=1;i<=30;i++){
+ let active=notes[i]&&i<=Number(range.value),el=document.createElement(active?'button':'span');el.textContent=i;
+ if(active){el.setAttribute('aria-pressed',i===n);el.onclick=()=>{render(i);document.querySelector('[aria-pressed=true]').focus()}}
+ byId('days').append(el)}
+ byId('date').textContent='June '+n+' / Journal';byId('quote').textContent='“'+notes[n]+'”';
+ byId('end').textContent=range.value;
+ byId('change').textContent=range.value>=24?'The June 3 note mentions table size. By June 24, the choice turns on noise and location.':range.value>=12?'The second entry introduces noise as a factor.':'The first entry mentions table size.';
+ byId('source').textContent='Source / Sample journal · June '+n+' · Original wording';
+}
+range.oninput=()=>render(Number(Object.keys(notes).filter(n=>+n<=+range.value).pop()));render(24);
+</script></html>

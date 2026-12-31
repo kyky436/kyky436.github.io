@@ -8,3 +8,11 @@ filters.forEach(btn => btn.addEventListener('click', () => {
   const total=cards.filter(card=>!card.hidden).length;
   document.getElementById('result-count').textContent=total+' projects shown for '+btn.textContent;
 }));
+document.querySelectorAll('.reel').forEach(box => box.addEventListener('toggle', () => {
+  if (!box.open) { box.querySelector('iframe')?.remove(); return; }
+  const frame=document.createElement('iframe');
+  frame.title='CHNND campus poster match cut on Instagram';
+  frame.src=box.querySelector('a').href+'embed/';
+  frame.referrerPolicy='no-referrer';
+  box.append(frame);
+}));
