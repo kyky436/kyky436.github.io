@@ -61,7 +61,7 @@ openings={
 'made-of-many':pair(['prototype','wordpress']),
 'critters':panel('Workshop plan · Illuminations',route('Pick an animal','Give it what it needs','Give it what it loves','Choose whether to share it')),
 'threadback':panel('Design diagram · Illustrative example',tree+'<small>Created for this case study from the proposed interaction model.</small>'),
-'archive':'<figure class="exhibit" id="months"><a href="../assets/archive-months.png"><img src="../assets/archive-months.png" alt="Monthly record counts for 2026. November peaks at 432."></a><figcaption>Raccoon Archives · Local build using real date totals. I saved 2,030 records across sources in 2026. November was the busiest month, with 432 records. Dragging either end of the range narrows the view.</figcaption></figure>',
+'archive':'<figure class="exhibit" id="months"><a href="../assets/archive-months.png"><img src="../assets/archive-months.png" alt="Monthly record counts from February through November 2026. November peaks at 432."></a><figcaption>Local build · February–November selected. The two handles narrow the year to ten months. Switch between monthly and yearly views or choose 3 months, 6 months, 1 year or all dates. November led 2026 with 432 of 2,030 records.</figcaption></figure>',
 'petr':panel('Research notebook · Question development',route('March / Names and reference','June / Campus sticker culture','November / Coding and interpretation','December / IRB submission')),
 'chnnd':panel('Chinese-Speaking Neurodivergent Community',route('An invitation in two languages','A poster on campus','A gathering on November 12')),
 'access-translated':panel('Proposed workshop · Independent project',route('Notice the situation','Describe the barrier','Explore an adjustment'))}
@@ -99,7 +99,7 @@ for i,(slug,p) in enumerate(projects.items(),1):
             views=['Sign-in screen','Connect a folder','Linear thread of files','CSV preview','Markdown source inspection','Second file preview']
             body+='<div class="micro">19 November 2026 / Mike Chen · Private prototype review</div><div class="screens">'+''.join(exhibit(f'nov{k}.webp',f'{k+1:02} / {v}',f'Threadback desktop prototype. {v}.') for k,v in enumerate(views))+'</div>'
         if label=='23 Nov · A rope has limits':
-            body+=milestones('Three design questions',[('01 Nov','Where did I leave off?'),('17–23 Nov','How are these things connected?'),('17–22 Dec','How did this idea become what it is?')])
+            body+=milestones('Four design questions',[('01 Nov','Where did I leave off?'),('17–23 Nov','How are these things connected?'),('17 Dec','What evidence supports a link?'),('22 Dec','How did this idea evolve?')])
             if private:
                 body+=panel('2.0 / Explanatory diagram · Not a product screen',tree)
         if label=='A small control':

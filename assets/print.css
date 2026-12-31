@@ -85,8 +85,7 @@ main>p>a{border-bottom:1px solid;padding-bottom:2px}
 .strip>div{font:25px/1.08 var(--serif)}
 .row>a img{margin-inline:auto}
 .diagram svg{width:545px}
-#p1 h1{font:400 112px/.94 'DM Sans';letter-spacing:-.085em;position:relative;margin:46px 0 26px}
-#p1 h1:after{content:'';position:absolute;left:298px;top:0;width:165px;height:94px;background:url(orbit.svg) center/contain no-repeat}
+#p1 h1{font:400 112px/.94 'DM Sans';letter-spacing:-.085em;position:static;background:url(orbit.svg) 298px 0 / 165px 94px no-repeat;margin:46px 0 26px}
 #p1 h1 em{display:block;font:italic 117px/.99 var(--serif);letter-spacing:-.045em}
 #p1 blockquote{font:22px/1.36 'DM Sans';color:#171b21;max-width:630px;letter-spacing:-.025em}
 #p1 main>p{font:13px/1.5 var(--mono)}
@@ -97,3 +96,13 @@ main>p>a{border-bottom:1px solid;padding-bottom:2px}
 .entry small{font-size:14px;width:36px;color:var(--blue)}
 .entry:after{background:none;border-top:1.5px solid;border-right:1.5px solid;width:9px;height:9px;transform:rotate(45deg);margin-right:5px}
 .entry:last-child{border-bottom:1px solid}
+.demos{font-size:16px;margin:18px 0}
+.review{width:100%;font-size:15px;line-height:1.25;border-collapse:collapse;text-align:left;margin-bottom:20px}
+.review caption{font:14px var(--mono);text-align:left;color:var(--blue);margin-bottom:6px}
+.review th,.review td{font-weight:400;border-top:1px solid #aab4c8;padding:6px 8px 6px 0}
+.review thead{color:var(--blue)}
+#p6 .row img{max-height:270px}
+#p12 h3{font-size:27px}
+#p12 section{padding:11px 0}
+h1,h2,h3,blockquote,.fixture p,.strip>div{word-spacing:.065em}
+h3,blockquote{letter-spacing:0}

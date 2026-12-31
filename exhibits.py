@@ -3,7 +3,7 @@ from html import escape as e
 def metadata(k,p,m):
     links=[('Project PDF',f'../pdf/{k}.pdf')]
     if k=='made-of-many':
-        links=[('Open prototype',m['prototype'][3]),('Visit WordPress site',m['wordpress'][3])]+links
+        links=[('Open prototype',m['prototype'][3]),('Design concept',m['prototype'][3]+'design-concept.html'),('Visit WordPress site',m['wordpress'][3])]+links
     if k=='chnnd': links.append(('Watch the Reel',p['reel']))
     if k=='archive': links.append(('Try the synthetic demo','../assets/archive-study.html'))
     if k=='dcc': links.append(('Visual archive','#prints'))
@@ -22,7 +22,7 @@ def extra(k,p):
     if k=='made-of-many':
         return table('From prototype to WordPress',['Feature','Prototype','Campus site'],[('Identity','Interactive particles','Static mark in an editable theme'),('Navigation','Local search rules','University header and footer'),('Content','HTML sections','Frost Child blocks for future staff')])+table('Mobile fixes confirmed by IT',['Issue','Correction'],[('About page','Headings no longer overlap.'),('Phone number','The entire number works as one link.')])+placeholder('Before and after · Mobile fixes')
     if k=='archive':
-        return '<div class="measures"><div>1,306,191<small>characters · Dec 11</small></div><div>100,000<small>synthetic documents</small></div><div>331<small>automated tests · Dec 28</small></div></div>'+'<figure class="exhibit" id="days"><a href="../assets/archive-days.png"><img src="../assets/archive-days.png" alt="A calendar heatmap shows 343 days with records in 2026. Darker greens cluster in November."></a><figcaption>The same year, day by day. I recorded something on 343 days. Darker squares mark more records, with a daily peak of 35. Private text and source information were excluded before rendering.</figcaption></figure>'
+        return '<div class="measures"><div>1,306,191<small>characters · Dec 11</small></div><div>100,000<small>synthetic documents</small></div><div>331<small>automated tests · Dec 28</small></div></div>'+'<figure class="exhibit" id="days"><a href="../assets/archive-days.png"><img src="../assets/archive-days.png" alt="A calendar heatmap shows 343 days with records in 2026. Darker greens cluster in November."></a><figcaption>The same year, day by day. I recorded something on 343 days. Darker squares indicate more records on a square-root scale. The daily peak was 35. Private text and source information were excluded before rendering.</figcaption></figure>'
     if k=='petr':
         return table('What the worksheet separates',['Field','Coding question'],[('Username','How is the handle spelled?'),('Display name','Does the public label differ from the handle?'),('Bio','Does the text explicitly describe shared authorship?')])
     if k=='chnnd':

@@ -1,4 +1,5 @@
 import gallery
+from exhibits import table
 """Run after python build.py. Requires Playwright, Chromium and PyMuPDF."""
 from pathlib import Path
 from html import escape as e
@@ -32,7 +33,7 @@ def pair(keys):
     return '<div class="pair">'+body+'</div>'
 
 def sections(items):
-    return ''.join(f'<section><h3>{e(title)}</h3><div>{e(copy)}</div></section>' for title,copy in items)
+    return ''.join(f'<section><h3>{e(title.replace(" → ", " to "))}</h3><div>{e(copy)}</div></section>' for title,copy in items)
 
 def strip(items):
     return '<div class="strip">'+''.join(f'<div><small>0{i}</small><br>{e(item)}</div>' for i,item in enumerate(items,1))+'</div>'
@@ -56,9 +57,9 @@ def gallery_row(keys,caption):
     return f'<figure class="row"><div>{images}</div><figcaption>{e(caption)}</figcaption></figure>'
 
 def sample():
-    return f'<figure class="row"><a href="{url}projects/archive.html#months"><img src="assets/archive-months.png" style="max-height:260px;object-fit:contain" alt="Monthly archive totals">Local build · 2,030 records in 2026 across sources. November peaked at 432.</a></figure>'
+    return f'<figure class="row"><a href="{url}projects/archive.html#months"><img src="assets/archive-months.png" style="max-height:260px;object-fit:contain" alt="Monthly archive totals">Feb–Nov selected · Monthly / yearly overview · Range presets 3m / 6m / 1y / All<br>November led the year with 432 of 2,030 records in 2026.</a></figure>'
 def days():
-    return f'<figure class="row"><a href="{url}projects/archive.html#days"><img src="assets/archive-days.png" style="max-height:195px;object-fit:contain" alt="Calendar heatmap">343 active days in 2026 · Only date totals were loaded into this view.</a></figure>'
+    return f'<figure class="row"><a href="{url}projects/archive.html#days"><img src="assets/archive-days.png" style="max-height:195px;object-fit:contain" alt="Calendar heatmap">343 active days in 2026 · Darker green means more records (square-root scale). Peak 35/day.</a></figure>'
 
 def tree():
     html=Path('projects/threadback.html').read_text()
@@ -75,28 +76,34 @@ def fixture(name,items):
     return '<div class="fixture"><small>'+e(name)+'</small>'+''.join('<p><b>'+e(text.split('　')[0])+'</b> '+e(text.split('　')[-1])+'</p>' for text in items)+'</div>'
 
 def mail():
-    return f'<p><a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a> · <a href="{url}">kyky436.github.io</a> · <a href="{contact}">LinkedIn</a> · <a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé</a></p>'
+    return f'<p><a href="mailto:keminy1@uci.edu">keminy1@uci.edu</a> · <a href="{url}">kyky436.github.io</a>　<a href="{contact}">LinkedIn</a>　<a href="{url}pdf/Karina-Yang-Resume.pdf">Résumé</a></p>'
 
 bookmarks=[('Threadback',2),('Made of Many',5),('Raccoon Archives',7),('Naming Under Pseudonymity',9),('CHNND',10),('DCC Visual Identity',11),('Research & contact',12)]
 contents=''.join(f'<a class="entry" href="#p{n}"><small>{n:02}</small><span>{e(label)}</span></a>' for label,n in bookmarks)
-sheet('','Portfolio','<h1>Karina <em>Keming Yang</em></h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p>'+mail()+title('Selected work')+contents,'FIELD NOTES / PRODUCT DESIGN &amp; RESEARCH')
+sheet('','Portfolio','<h1>Karina <em>Keming Yang</em></h1>'+pull(research['intro'])+'<p>UC Irvine · B.S. Cognitive Sciences · Philosophy minor · March 2028 expected · GPA 3.883</p>'+mail()+title('Selected work')+contents+f'<p>Also online at <a href="{url}">kyky436.github.io</a> · Participatory art and social design case studies</p>','FIELD NOTES / PRODUCT DESIGN &amp; RESEARCH')
 k='threadback'
-chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Three questions that changed the product',['01 Nov　Where did I leave off?','17 Nov　How are these things connected?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
+chapter(k,'Threadback', '<small>Co-founder · Product design and information architecture · Exploratory prototype</small>'+pull(data[k]['lead'])+fixture('Four questions that changed the product',['01 Nov　Where did I leave off?','17–23 Nov　How are these things connected?','17 Dec　What evidence supports a link?','22 Dec　How did this idea evolve?'])+excerpts(k,0,3))
 chapter(k,'When a line needs to branch',tree()+excerpts(k,4,5)+pull('A comparison shows what disappeared. An adviser’s comment might explain why.'))
 chapter(k,'Testing the path back to a source',excerpts(k,2)+fixture('Manifest · Evaluation tasks',['Drafts　Identify the current version and its parent.','Feedback　Locate the comment behind an edit.','Outputs　Trace a result back to its script.'])+excerpts(k,6)+sections([('Responsibility',data[k]['tools'])]))
 k='made-of-many'
-chapter(k,'Made of Many','<small>Interaction design and WordPress development · UCI Disability Cultural Center</small>'+pull('How much motion belongs on a campus resource page?')+gallery_row(['prototype'],'HTML prototype · Particle controls and the welcome banner')+excerpts(k,1,2)+f'<p><a href="{media["prototype"][3]}">Open interactive prototype</a></p>')
-chapter(k,'From prototype to production',gallery_row(['wordpress'],'Published campus site · WordPress and the Frost Child theme')+excerpts(k,4,5,6)+f'<p><a href="{media["wordpress"][3]}">Visit the campus website</a></p>')
+links=f'<p class="demos"><a href="{media["prototype"][3]}">Open interactive prototype</a>　<a href="{media["wordpress"][3]}">Visit the campus website</a>　<a href="{media["prototype"][3]}design-concept.html">Design concept</a></p>'
+choices=table('Implementation decisions',['Feature','Prototype','WordPress','Decision'],[
+ ('Logo','Particle fidget','Static mark','Keep the identity legible'),
+ ('Motion','Motion and density controls','No particle layer','Remove ambient movement'),
+ ('Layout','Custom HTML','UCI shell','Keep campus navigation'),
+ ('Editing','Source files','Frost Child blocks','Let staff update pages')])
+chapter(k,'Made of Many',links+pull('How much motion belongs on a campus resource page?')+gallery_row(['prototype'],'HTML prototype · Each particle represents a person. Together they form the DCC mark.')+excerpts(k,1,2))
+chapter(k,'From prototype to production',gallery_row(['wordpress'],'Published campus site · WordPress and the Frost Child theme')+choices+excerpts(k,4,5))
 k='archive'
 chapter(k,'Raccoon Archives','<small>Product design and information architecture · Private application</small>'+pull(data[k]['lead'])+excerpts(k,1,2)+sample()+excerpts(k,4))
 chapter(k,'Keeping every source',excerpts(k,5,3,6)+days()+sections([('Engineering collaboration',data[k]['tools'])])+pull(data[k]['closing']))
 k='petr'
 chapter(k,'Naming Under Pseudonymity','<small>Qualitative research · IRB application submitted December 27, 2026</small>'+pull(data[k]['lead'])+excerpts(k,2,4)+fixture('Coding framework',['Username　Record the spelling of the handle.','Display name　Check how the creator labels the account.','Bio　Look for explicit evidence of shared authorship.'])+excerpts(k,6))
 k='chnnd'
-chapter(k,'CHNND · A bilingual invitation',gallery_row(['meetup'],'Chinese-Speaking Neurodivergent Community · UC Irvine')+excerpts(k,1,5,7)+f'<p><a href="{data[k]["reel"]}">Watch the campus match cut</a></p>')
+chapter(k,'CHNND · A bilingual invitation',gallery_row(['meetup'],'Chinese-Speaking Neurodivergent Community · UC Irvine')+excerpts(k,1,5,7)+f'<p><a href="{data[k]["reel"]}">Watch the campus match cut (Instagram)</a></p>')
 k='dcc'
 chapter(k,'Move Together',gallery_row(['move','shirt'],'Original crossing illustration and T-shirt mockup')+excerpts(k,1,2)+gallery_row(['gateway'],'Student Center digital signage · UC Irvine'))
-sheet('research','Research journey',title('Research & contact')+pull(research['lead'])+sections([(lab,copy) for date,lab,copy in research['entries']])+mail(),'UC IRVINE / COGNITIVE SCIENCES')
+sheet('research','Research journey',title('Research & contact')+pull(research['lead'])+sections([(lab+(' · '+date[:3]+' '+date[-4:]+'–present' if date!='Methods' else ''),copy) for date,lab,copy in research['entries']])+ '<small>UCI Illuminations Award · $1,000 (Nov 2026)　 /　 Dean’s Honor List · 7 quarters</small>'+mail(),'UC IRVINE / COGNITIVE SCIENCES')
 assert len(sheets)==12
 
 cuts={'dcc':3,'made-of-many':3,'critters':3,'threadback':3,'archive':4,'petr':3,'chnnd':3,'access-translated':3}
@@ -132,7 +139,7 @@ for i,(slug,p) in enumerate(data.items()):
     if slug=='chnnd':
         rest+=strip(['About 32 posted flyers','19 RSVPs','7 people in person'])
     if slug=='made-of-many':
-        rest+=f'<p><a href="{media["prototype"][3]}">Open prototype ↗</a>　 <a href="{media["wordpress"][3]}">Visit WordPress site ↗</a></p>'
+        rest+=links
     request=f'<p><small>{e(p["request"])} <a href="mailto:keminy1@uci.edu">email me</a>.</small></p>' if 'request' in p else ''
     if 'tools' in p:
         rest+=sections([('Tools & AI assistance',p['tools'])])

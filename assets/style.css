@@ -247,8 +247,9 @@ blockquote [lang]{font: .65em/1.5 sans-serif}
 @media(max-width:860px){.petr h1{font-size:min(14vw,82px)}}
 .picks>div,#urop{scroll-margin-top:28px}
 a>span[aria-hidden]{margin-inline:.15em}
-.hero{padding:52px 0;grid-template-columns:62% 1fr}
+.hero{padding:52px 0;display:block}
 .hero h1{margin:20px 0}
+@media(min-width:861px){.hero .intro{max-width:850px}.hero .intro p{max-width:55ch}.hero h1{font-size:clamp(102px,10vw,145px)}}
 .facts,.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-block:1px solid var(--line);padding:22px 0;margin:0 0 48px;font-size:16px}
 .facts dt,.measures small{display:block;font:12px var(--mono);color:var(--blue);margin-bottom:6px;text-transform:uppercase}
 .facts a{display:block;color:var(--blue);margin:4px 0}

@@ -60,7 +60,7 @@
     "sections": [
       [
         "Collective identity",
-        "On the bulletin board, different textures could belong to a single composition. On screen I wanted the differences to show up in behavior. In the HTML and Canvas prototype, particles vary in size, color and response while holding the silhouette of the center’s mark."
+        "On the bulletin board, different textures could belong to a single composition. On screen I wanted the differences to show up in behavior. Each particle represents a person. I kept the outline of the DCC mark distinct while letting the points inside move at different speeds. Cream, sage, lavender and terracotta soften the official UCI palette. The canvas is decorative, so visitors can read the page without interacting with it."
       ],
       [
         "Logo as Fidget Object",
@@ -68,7 +68,7 @@
       ],
       [
         "Motion with consent",
-        "The prototype offers motion, density and palette controls and a description of the welcome banner. It saves preferences in localStorage. Some interactions respect prefers-reduced-motion. Testing the full particle effect against that setting is a next step."
+        "With reduced motion enabled, the background particles stay still. Visitors can pause the logo separately, adjust particle density and switch palettes. For Chrome on an 8 GB Mac struggling with both layers, I designed a fallback that freezes the background first so the logo can still respond to touch. This performance policy is a proposal."
       ],
       [
         "Where should I go?",
@@ -117,7 +117,7 @@
       ],
       [
         "28 Dec · A private corpus",
-        "From 5,309 deduplicated index entries, I selected 749 records for a private research collection. A local tool filters by date, source and topic, then divides the material into volumes with a shared contents page for reading across AI models."
+        "After additional imports and deduplication, the December 28 index held 5,309 entries. I selected 749 for private research. A local tool filters by date, source and topic, then divides the material into volumes with a shared contents page for reading across AI models."
       ],
       [
         "One sentence, several uses",
@@ -129,7 +129,7 @@
       ],
       [
         "Local verification",
-        "On December 11, the archive held 4,501 records spanning 961 dates and 1,306,191 characters. I used server-side pagination and incremental queues, tested search with 100,000 synthetic documents and verified backup recovery above 64 MiB. By December 28, 331 automated tests passed, including checks on access boundaries and citations."
+        "An earlier snapshot on December 11 counted 4,501 records spanning 961 dates and 1,306,191 characters. I used server-side pagination and incremental queues, tested search with 100,000 synthetic documents and verified backup recovery above 64 MiB. By December 28, 331 automated tests passed, including checks on access boundaries and citations."
       ],
       [
         "Next steps",
